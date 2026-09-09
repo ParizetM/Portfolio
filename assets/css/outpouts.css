@@ -419,9 +419,6 @@
   .inline-block {
     display: inline-block;
   }
-  .table {
-    display: table;
-  }
   .h-1 {
     height: calc(var(--spacing) * 1);
   }
@@ -509,8 +506,8 @@
   .max-w-none {
     max-width: none;
   }
-  .border-collapse {
-    border-collapse: collapse;
+  .shrink-0 {
+    flex-shrink: 0;
   }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
@@ -589,13 +586,6 @@
       margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
     }
   }
-  .space-y-3 {
-    :where(& > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
-    }
-  }
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
   }
@@ -671,12 +661,6 @@
   }
   .border-green-500 {
     border-color: var(--color-green-500);
-  }
-  .border-orange-600\/30 {
-    border-color: color-mix(in srgb, #FF4900 30%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-orange-600) 30%, transparent);
-    }
   }
   .border-red-500 {
     border-color: var(--color-red-500);
@@ -1000,9 +984,6 @@
   }
   .text-red-200 {
     color: var(--color-red-200);
-  }
-  .text-red-500 {
-    color: var(--color-red-500);
   }
   .text-white {
     color: var(--color-white);
@@ -1548,24 +1529,6 @@
       }
     }
   }
-  .xl\:space-y-3 {
-    @media (width >= 80rem) {
-      :where(& > :not(:last-child)) {
-        --tw-space-y-reverse: 0;
-        margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
-        margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
-      }
-    }
-  }
-  .xl\:space-y-4 {
-    @media (width >= 80rem) {
-      :where(& > :not(:last-child)) {
-        --tw-space-y-reverse: 0;
-        margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-        margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
-      }
-    }
-  }
   .xl\:pr-4 {
     @media (width >= 80rem) {
       padding-right: calc(var(--spacing) * 4);
@@ -1616,11 +1579,6 @@
           width: calc(var(--spacing) * 24);
         }
       }
-    }
-  }
-  .\32 xl\:h-2 {
-    @media (width >= 96rem) {
-      height: calc(var(--spacing) * 2);
     }
   }
   .\32 xl\:h-10 {

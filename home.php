@@ -236,6 +236,20 @@
         </div>
       </div>
 
+      <!-- Projets personnels -->
+      <div>
+        <h1 class="text-center mb-8 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-5xl xl:text-6xl section" id="experience_personnelle">
+          <br>
+          <span class="text-orange-600 text-3xl md:text-4xl xl:text-5xl">Mes projets<br>Personnels</span>
+        </h1>
+        <div class="">
+          <?php
+          $project = $projects[4];
+          include 'projet-preview.php';
+          ?>
+        </div>
+      </div>
+
       <!-- Projets étudiants -->
       <div>
         <h1 class="text-center mb-8 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-5xl xl:text-6xl section" id="experience_etudiante">
