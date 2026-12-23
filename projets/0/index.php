@@ -48,7 +48,7 @@
 
                 <div class="mb-4">
                     <h3 class="text-gray-400 mb-1">Période</h3>
-                    <p class="text-white">Septembre 2024 - Août 2025 (année d'alternance)</p>
+                    <p class="text-white">Septembre 2024 - Juillet 2025 (année d'alternance)</p>
                 </div>
 
                 <div class="mb-4">
