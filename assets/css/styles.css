@@ -1053,6 +1053,18 @@ body {
     padding: 0;
 }
 
+.timeline-logo-clair {
+    background: white;
+}
+
+.timeline-initiale {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-weight: 700;
+    color: white;
+}
+
 .timeline-logo img {
     width: 100%;
     height: 100%;
@@ -1066,6 +1078,19 @@ body {
 .timeline-dates {
     color: var(--teinte);
     filter: brightness(1.15);
+}
+
+/* Étape en cours : point plein devant la date */
+.timeline-en-cours::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+    vertical-align: 1px;
 }
 
 @media (min-width: 1024px) {

@@ -81,7 +81,7 @@
         </p>
         
         <p class="max-w-2xl mx-auto text-gray-400 md:mb-12 md:text-lg mb-3 lg:mb-5 lg:text-xl p-6">
-          Développeur passionné, je conçois des expériences web et des applications élégantes et performantes. Actuellement en Licence Informatique (développement) à l'IIA Saint-Nazaire.
+          Développeur passionné, je conçois des expériences web et des applications élégantes et performantes. Actuellement en formation Expert DevOps à l'EPSI, en alternance chez Inédis.
         </p>
         <div class="rounded-full flex items-center justify-center">
           <div onmousemove="followMouse(this, event)" onmouseleave="resetPosition(this)" class="rounded-full w-fit">
