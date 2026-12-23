@@ -45,7 +45,7 @@
 
                 <div class="mb-4">
                     <h3 class="text-gray-400 mb-1">Période</h3>
-                    <p class="text-white">Août 2025 - Actuellement (13 mois, 800+ commits)</p>
+                    <p class="text-white">Août 2025 - Septembre 2026 (13 mois, 800+ commits)</p>
                 </div>
 
                 <div class="mb-4">
