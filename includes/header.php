@@ -182,3 +182,4 @@ function animateNav(element, state) {
 
 <!-- Script Liquid Glass Component -->
 <script src="assets/js/liquid-glass.js"></script>
+<script src="assets/js/verre-reactif.js" defer></script>
