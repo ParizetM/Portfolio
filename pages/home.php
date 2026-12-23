@@ -38,20 +38,14 @@
         ?>
         <p class="max-w-2xl mx-auto text-gray-400 md:mb-12 md:text-lg mb-3 lg:mb-5 lg:text-xl ">
             PORTFOLIO <?php echo date('Y'); ?> - développeur - <?php echo $age; ?> ans -
-        <a
-            href="https://www.google.com/maps/search/?api=1&query=Gu%C3%A9rande+France"
-            onclick="openMap(event)"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-orange-500 hover:underline"
-            aria-label="Ouvrir la carte de Guérande"
-            >
-              Guérande (44)
-            </a>
+            <span class="whitespace-nowrap">
+              <a href="https://www.google.com/maps/search/?api=1&query=Nantes+France" onclick="openMap(event, 'Nantes France')" target="_blank" rel="noopener noreferrer" class="text-orange-500 hover:underline" aria-label="Ouvrir la carte de Nantes">Nantes</a> -
+              <a href="https://www.google.com/maps/search/?api=1&query=Gu%C3%A9rande+France" onclick="openMap(event, 'Guérande France')" target="_blank" rel="noopener noreferrer" class="text-orange-500 hover:underline" aria-label="Ouvrir la carte de Guérande">Guérande</a>
+            </span>
 
             <script>
-            function openMap(e) {
-              var query = encodeURIComponent('Guérande France');
+            function openMap(e, lieu) {
+              var query = encodeURIComponent(lieu);
               var ua = navigator.userAgent || navigator.vendor || window.opera;
               var url;
 
