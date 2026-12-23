@@ -20,6 +20,7 @@
   const PORTEE = 210;      // zone d'influence du curseur
   const FUSION = 14;       // viscosité : plus c'est grand, plus les gouttes se rejoignent tôt
   const GOUTTE = 17;       // rayon de la goutte qui suit le curseur
+  const APPUI = 180;       // au doigt : durée d'appui, en ms, qui attrape une bulle
 
   const borne = (v, a, b) => Math.min(b, Math.max(a, v));
   let L = 0, H = 0;
@@ -230,36 +231,58 @@ void main() {
     };
   }
 
-  /* ---------- Souris : attraction et glisser-déposer ---------- */
+  /* ---------- Attraction et glisser-déposer ----------
+     Au doigt, la page doit pouvoir défiler même en partant d'une bulle : un geste vertical rapide
+     défile ; un appui court, ou un geste de côté, attrape la bulle. */
 
   const position = (e) => {
     const r = cadre.getBoundingClientRect();
     return [e.clientX - r.left - cadre.clientLeft, e.clientY - r.top - cadre.clientTop];
   };
   cadre.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
+    if (e.pointerType === "touch" && !tenue) return;
     [souris.x, souris.y] = position(e);
     souris.dedans = true;
   });
   cadre.addEventListener("pointerleave", () => (souris.dedans = false));
 
   for (const b of bulles) {
-    let depart = null, deplacee = false;
+    let depart = null, deplacee = false, appui = 0;
     b.lien.addEventListener("pointerenter", () => (b.survol = true));
     b.lien.addEventListener("pointerleave", () => (b.survol = false));
     b.lien.addEventListener("dragstart", (e) => e.preventDefault());
     b.lien.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "touch" || e.button) return;
+      if (e.button || !e.isPrimary || tenue) return;
       const [x, y] = position(e);
-      depart = { x, y, dx: b.x - x, dy: b.y - y, t: e.timeStamp };
+      depart = { id: e.pointerId, x, y, dx: b.x - x, dy: b.y - y, t: e.timeStamp };
       deplacee = false;
+      if (e.pointerType === "touch") appui = setTimeout(() => { saisir(); navigator.vibrate?.(8); }, APPUI);
     });
-    addEventListener("pointermove", (e) => {
-      if (!depart) return;
-      const [x, y] = position(e);
-      if (!deplacee && Math.hypot(x - depart.x, y - depart.y) < 5) return;
+    function saisir() {
+      clearTimeout(appui);
       deplacee = true;
       tenue = b;
+    }
+    // Bulle attrapée : le geste est à nous, la page ne défile pas
+    b.lien.addEventListener("touchmove", (e) => {
+      if (depart && !deplacee) {
+        const [x, y] = position(e.touches[0]);
+        const ex = Math.abs(x - depart.x), ey = Math.abs(y - depart.y);
+        if (Math.max(ex, ey) < 6) return;
+        if (ex > ey) saisir();
+        else { clearTimeout(appui); depart = null; } // la page défile
+      }
+      if (tenue === b && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    // Pas de menu du lien pendant un appui long au doigt
+    b.lien.addEventListener("contextmenu", (e) => { if (tenue === b) e.preventDefault(); });
+    addEventListener("pointermove", (e) => {
+      if (!depart || e.pointerId !== depart.id) return;
+      const [x, y] = position(e);
+      if (!deplacee) {
+        if (e.pointerType === "touch" || Math.hypot(x - depart.x, y - depart.y) < 5) return;
+        saisir();
+      }
       const nx = borne(x + depart.dx, b.r + MARGE, L - b.r - MARGE);
       const ny = borne(y + depart.dy, b.r + MARGE, H - b.r - MARGE);
       const dt = Math.max(e.timeStamp - depart.t, 8) / 1000;
@@ -267,9 +290,13 @@ void main() {
       b.x = nx; b.y = ny;
       depart.t = e.timeStamp;
     }, { signal });
-    const lacher = () => {
+    const lacher = (e) => {
+      if (!depart || e.pointerId !== depart.id) return;
+      clearTimeout(appui);
       if (tenue === b) {
         tenue = null;
+        if (e.pointerType === "touch") souris.dedans = b.survol = false;
+        setTimeout(() => (deplacee = false), 50); // après l'éventuel clic de fin de geste
         b.vx = borne(b.vx, -900, 900); b.vy = borne(b.vy, -900, 900);
         b.ax = borne(b.x + b.vx * 0.12, b.r + MARGE, L - b.r - MARGE);
         b.ay = borne(b.y + b.vy * 0.12, b.r + MARGE, H - b.r - MARGE);
