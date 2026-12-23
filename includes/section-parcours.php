@@ -12,6 +12,7 @@ $parcours = [
                 'titre' => 'Ingénieur DevOps',
                 'lieu' => 'Inédis, Nantes et périphérie',
                 'description' => 'Gestion des versions et déploiement en production.',
+                'logo' => 'assets/icons/inedis.png',
                 'en_cours' => true,
             ],
             [
@@ -63,7 +64,6 @@ $parcours = [
                 'lieu' => 'EPSI',
                 'description' => 'En alternance chez Inédis.',
                 'logo' => 'assets/icons/epsi.png',
-                'logo_clair' => true,
                 'en_cours' => true,
             ],
             [
@@ -122,7 +122,7 @@ $parcours = [
           <div class="timeline">
             <?php foreach ($colonne['etapes'] as $etape): ?>
               <div class="timeline-item">
-                <div class="timeline-logo <?= !empty($etape['logo_plein']) ? 'timeline-logo-full' : '' ?> <?= !empty($etape['logo_clair']) ? 'timeline-logo-clair' : '' ?>">
+                <div class="timeline-logo <?= !empty($etape['logo_plein']) ? 'timeline-logo-full' : '' ?>">
                   <?php if (isset($etape['logo'])): ?>
                     <img src="<?= $etape['logo'] ?>" alt="">
                   <?php else: ?>

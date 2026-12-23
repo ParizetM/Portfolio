@@ -1053,10 +1053,6 @@ body {
     padding: 0;
 }
 
-.timeline-logo-clair {
-    background: white;
-}
-
 .timeline-initiale {
     display: grid;
     place-items: center;
