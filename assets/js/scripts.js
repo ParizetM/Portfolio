@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
+  const demarrer = () => {
     const sections = document.querySelectorAll(".section");
     const navLinks = document.querySelectorAll(".nav-link1");
     const navLinks2 = document.querySelectorAll(".nav-link-2");
@@ -19,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             parentLi.classList.remove("opacity-100");
                             let div = parentLi.querySelector("div");
                             if (div) {
-                                div.classList.remove("w-20", "xl:w-24", "2xl:w-28");
+                                div.classList.remove("w-10", "xl:w-12");
                             }
                         }
                         if (link.getAttribute("href").includes(id)) {
@@ -27,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 parentLi.classList.add("opacity-100");
                                 let div = parentLi.querySelector("div");
                                 if (div) {
-                                    div.classList.add("w-20", "xl:w-24", "2xl:w-28");
+                                    div.classList.add("w-10", "xl:w-12");
                                 }
                             }
                         }
@@ -37,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     upperLi.classList.remove("opacity-100");
                     let upperDiv = upperLi.querySelector("div")?.querySelector("div");
                     if (upperDiv) {
-                        upperDiv.classList.remove("w-20", "xl:w-24", "2xl:w-28");
+                        upperDiv.classList.remove("w-10", "xl:w-12");
                     }
                     navLinks2.forEach((link) => {
                         let parentLi = link.closest("li");
@@ -47,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 parentLi.classList.add("opacity-100");
                                 let div = parentLi.querySelector("div");
                                 if (div) {
-                                    div.classList.add("w-8", "xl:w-10", "2xl:w-12");
+                                    div.classList.add("w-5", "xl:w-6");
                                 }
                             }
                     
@@ -56,14 +57,14 @@ document.addEventListener("DOMContentLoaded", () => {
                                 upperLi.classList.add("opacity-100");
                                 let upperDiv = upperLi.querySelector("div")?.querySelector("div");
                                 if (upperDiv) {
-                                    upperDiv.classList.add("w-20", "xl:w-24", "2xl:w-28");
+                                    upperDiv.classList.add("w-10", "xl:w-12");
                                 }
                             }
                         } else if (parentLi) {
                             parentLi.classList.remove("opacity-100");
                             let div = parentLi.querySelector("div");
                             if (div) {
-                                div.classList.remove("w-8", "xl:w-10", "2xl:w-12");
+                                div.classList.remove("w-5", "xl:w-6");
                             }
                         }
                     });
@@ -72,8 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             root: null,
-            rootMargin: "0px",
-            threshold: 0.5,
+            // Section active : celle qui passe à 40 % de la hauteur de la fenêtre
+            rootMargin: "-40% 0px -60% 0px",
+            threshold: 0,
         }
     );
 
@@ -81,6 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
         observer.observe(section);
     });
 
-    // Gestion des filtres sticky
-   
-});
+    window.vieDePage?.signal.addEventListener("abort", () => observer.disconnect());
+  };
+  // Relancé par navigation.js : le document est alors déjà chargé
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
+  else demarrer();
+})();
