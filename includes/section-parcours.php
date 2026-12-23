@@ -11,7 +11,7 @@ $parcours = [
                 'type' => 'Alternance',
                 'titre' => 'Ingénieur DevOps',
                 'lieu' => 'Inédis, Nantes et périphérie',
-                'description' => 'Gestion des versions et déploiement en production.',
+                'description' => "Dans l'équipe de développement : infrastructure avec Ansible, déploiement en production et développement d'applications.",
                 'logo' => 'assets/icons/inedis.png',
                 'en_cours' => true,
             ],
