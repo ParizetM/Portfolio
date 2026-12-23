@@ -1,5 +1,5 @@
 <?php
-$directory = __DIR__ . '/assets/icons/technos';
+$directory = 'assets/icons/technos';
 $files = array_diff(scandir($directory), array('..', '.'));
 $fileNames = array_map(function ($file) {
     return pathinfo($file, PATHINFO_FILENAME);
@@ -42,7 +42,7 @@ $fileNames = array_map(function ($file) {
                     $isActive = false;
                 }
                 $nom_techno = $fileName;
-                include 'base.php';
+                include 'includes/badge-techno.php';
             }
             ?>
         </div>
@@ -50,7 +50,6 @@ $fileNames = array_map(function ($file) {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
         <?php
-        include 'get-projets.php';
         $projectCount = 0;
 
         foreach ($projects as $project) {
@@ -59,13 +58,13 @@ $fileNames = array_map(function ($file) {
             }
 
             $projectCount++;
-            include 'projet-preview.php';
+            include 'includes/projet-preview.php';
         }
 
         if ($projectCount === 0) {
             echo '<div class="col-span-2 text-center py-12">';
             echo '<p class="text-gray-400 text-xl">Aucun projet ne correspond à ce filtre.</p>';
-            echo '<a href="projets.php" class="inline-block mt-4 bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-4 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">Voir tous les projets</a>';
+            echo '<a href="index.php?page=projets" class="inline-block mt-4 bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-4 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">Voir tous les projets</a>';
             echo '</div>';
         }
         ?>

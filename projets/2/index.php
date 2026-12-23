@@ -1,16 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Des mineurs - Portfolio Martin Parizet</title>
-    <!-- Tailwind is assumed to be included in your main template -->
-    <link rel="stylesheet" href="https://unpkg.com/photoswipe@5/dist/photoswipe.css">
-    <script src="https://unpkg.com/photoswipe@5/dist/photoswipe.umd.min.js"></script>
-
-
-</head>
+<?php // Fiche du projet 2, affichée par pages/projet.php : $project est disponible ?>
 <style>
     @font-face {
     font-family: minecraft;
@@ -30,9 +18,6 @@
         border-color: #BDC6FF #59639A #59639A #BDC6FF;
     }
 </style>
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true"></div>
-
-<body class="bg-stone-900 text-white">
     <!-- Background circles for visual interest -->
     <div class="circle top-20 left-10 bg-orange-600/20"></div>
     <div class="circle top-160 right-0 bg-yellow-400/20"></div>
@@ -62,7 +47,7 @@
                 // Simulating technology badges display
                 $project['technologies'] = ["PHP", "HTML", "CSS", "JavaScript", "MySQL", "TailwindCSS"];
                 foreach ($project['technologies'] as $nom_techno) {
-                    include 'base.php'; // Assuming this file contains the logic to display technology badges
+                    include 'includes/badge-techno.php';
                 }
                 ?>
             </div>
@@ -287,27 +272,3 @@
             </a>
         </div>
     </div>
-    <script type="module">
-        import PhotoSwipeLightbox from 'https://unpkg.com/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
-        import PhotoSwipe from 'https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js';
-
-        const lightbox = new PhotoSwipeLightbox({
-            gallery: '#gallery',
-            children: 'a',
-            pswpModule: () => import('https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js')
-        });
-        const lightbox1 = new PhotoSwipeLightbox({
-            gallery: '#gallery1',
-            children: 'a',
-            pswpModule: () => import('https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js')
-        });
-        lightbox.on('uiElement:open', () => {
-            document.body.style.overflow = 'hidden'; // Disable scrolling on the body
-        });
-        lightbox.init();
-        lightbox1.init();
-    </script>
-
-</body>
-
-</html>

@@ -14,9 +14,9 @@
       include_once 'includes/tech-functions.php';
 
       // Configuration des répertoires d'icônes
-      $clickableDir = __DIR__ . '/assets/icons/technos';
-      $nonClickableDir1 = __DIR__ . '/assets/icons/techno-autre/language';
-      $nonClickableDir2 = __DIR__ . '/assets/icons/techno-autre/outil';
+      $clickableDir = 'assets/icons/technos';
+      $nonClickableDir1 = 'assets/icons/techno-autre/language';
+      $nonClickableDir2 = 'assets/icons/techno-autre/outil';
 
       // Récupération des fichiers d'icônes
       $clickableFiles = getTechFiles($clickableDir);
@@ -391,7 +391,7 @@
             $fileName = pathinfo($file, PATHINFO_FILENAME);
             $nom_techno = str_replace(' ', '_', $fileName);
             echo "<div class='flex items-center gap-2 mb-2 transition duration-300 hover:transform hover:translate-x-1'>";
-            include 'base.php';
+            include 'includes/badge-techno.php';
             echo "</div>";
           }
 

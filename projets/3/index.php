@@ -1,19 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plateforme de ticketing - Portfolio Martin Parizet</title>
-    <link rel="stylesheet" href="https://unpkg.com/photoswipe@5/dist/photoswipe.css">
-    <script src="https://unpkg.com/photoswipe@5/dist/photoswipe.umd.min.js"></script>
-    <!-- Tailwind / styles globaux sont chargés par le template principal du portfolio -->
-</head>
-<style>
-    .pswp { display:none }
-</style>
-
-<body class="bg-stone-900 text-white">
+<?php // Fiche du projet 3, affichée par pages/projet.php : $project est disponible ?>
     <!-- Background circles for visual interest (matching projet 2) -->
     <div class="circle top-20 left-10 bg-orange-600/20"></div>
     <div class="circle top-160 right-0 bg-yellow-400/20"></div>
@@ -41,11 +26,7 @@
                 // Utiliser le helper existant si présent pour cohérence visuelle
                 $project['technologies'] = ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "TailwindCSS"];
                 foreach ($project['technologies'] as $nom_techno) {
-                    if (file_exists(__DIR__.'/../includes/tech-functions.php')) {
-                        include __DIR__.'/../base.php';
-                    } else {
-                        echo '<span class="bg-white/10 text-white/90 px-3 py-1 rounded-full text-sm">'.htmlspecialchars($nom_techno).'</span>';
-                    }
+                    include 'includes/badge-techno.php';
                 }
                 ?>
             </div>
@@ -217,27 +198,3 @@
             </a>
         </div>
     </div>
-    <script type="module">
-        import PhotoSwipeLightbox from 'https://unpkg.com/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
-        import PhotoSwipe from 'https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js';
-
-        const lightbox = new PhotoSwipeLightbox({
-            gallery: '#gallery',
-            children: 'a',
-            pswpModule: () => import('https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js')
-        });
-        const lightbox1 = new PhotoSwipeLightbox({
-            gallery: '#gallery1',
-            children: 'a',
-            pswpModule: () => import('https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js')
-        });
-        lightbox.on('uiElement:open', () => {
-            document.body.style.overflow = 'hidden'; // Disable scrolling on the body
-        });
-        lightbox.init();
-        lightbox1.init();
-    </script>
-
-</body>
-
-</html>

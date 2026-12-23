@@ -1,16 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgfaRythmo - Portfolio Martin Parizet</title>
-    <link rel="stylesheet" href="https://unpkg.com/photoswipe@5/dist/photoswipe.css">
-    <script src="https://unpkg.com/photoswipe@5/dist/photoswipe.umd.min.js"></script>
-</head>
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true"></div>
-
-<body class="bg-stone-900 text-white">
+<?php // Fiche du projet 4, affichée par pages/projet.php : $project est disponible ?>
     <!-- Background circles for visual interest -->
     <div class="circle top-20 left-10 bg-orange-600/20"></div>
     <div class="circle top-160 right-0 bg-yellow-400/20"></div>
@@ -36,7 +24,7 @@
             </h1>
             <div class="flex flex-wrap gap-3 mb-6">
                 <?php foreach ($project['technologies'] as $nom_techno) {
-                    include 'base.php';
+                    include 'includes/badge-techno.php';
                 } ?>
             </div>
             <p class="text-gray-400 text-xl max-w-3xl">
@@ -283,27 +271,3 @@
             </a>
         </div>
     </div>
-    <script type="module">
-        import PhotoSwipeLightbox from 'https://unpkg.com/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
-        import PhotoSwipe from 'https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js';
-
-        const lightbox = new PhotoSwipeLightbox({
-            gallery: '#gallery',
-            children: 'a',
-            pswpModule: () => import('https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js')
-        });
-        const lightbox1 = new PhotoSwipeLightbox({
-            gallery: '#gallery1',
-            children: 'a',
-            pswpModule: () => import('https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js')
-        });
-        lightbox.on('uiElement:open', () => {
-            document.body.style.overflow = 'hidden';
-        });
-        lightbox.init();
-        lightbox1.init();
-    </script>
-
-</body>
-
-</html>

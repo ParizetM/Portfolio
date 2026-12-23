@@ -19,7 +19,7 @@ ob_start();
     <div class="flex flex-row flex-wrap gap-2 sm:gap-4 mt-3 sm:mt-4">
         <?php foreach ($project['technologies'] as $tech): ?>
             <?php $nom_techno = $tech;
-            include 'base.php'; ?>
+            include 'includes/badge-techno.php'; ?>
         <?php endforeach; ?>
     </div>
 </div>

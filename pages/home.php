@@ -217,7 +217,6 @@
     <!-- ========================================
          SECTION EXPÉRIENCE & PROJETS
     ======================================== -->
-    <?php include 'get-projets.php'; ?>
 
     <section id="experience" class="flex flex-col items-center justify-center py-8 antialiased md:py-16 section">
       <!-- Projets professionnels -->
@@ -229,9 +228,9 @@
         <div class="">
           <?php
           $project = $projects[0];
-          include 'projet-preview.php';
+          include 'includes/projet-preview.php';
           $project = $projects[1];
-          include 'projet-preview.php';
+          include 'includes/projet-preview.php';
           ?>
         </div>
       </div>
@@ -245,7 +244,7 @@
         <div class="">
           <?php
           $project = $projects[4];
-          include 'projet-preview.php';
+          include 'includes/projet-preview.php';
           ?>
         </div>
       </div>
@@ -259,9 +258,9 @@
         <div class="">
           <?php
           $project = $projects[2];
-          include 'projet-preview.php';
+          include 'includes/projet-preview.php';
           $project = $projects[3];
-          include 'projet-preview.php';
+          include 'includes/projet-preview.php';
           ?>
         </div>
       </div>
@@ -272,7 +271,7 @@
     <!-- ========================================
          SECTION COMPÉTENCES & TECHNOLOGIES
     ======================================== -->
-    <?php include 'section-technos.php'; ?>
+    <?php include 'includes/section-technos.php'; ?>
 
 
 

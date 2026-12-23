@@ -2,10 +2,7 @@
 
 <?php
 // Ajout d'une classe spéciale si on est sur la page CV
-$isCV = false;
-if (isset($_SERVER['SCRIPT_NAME']) && (basename($_SERVER['SCRIPT_NAME']) === 'cv.php')) {
-    $isCV = true;
-}
+$isCV = $page === 'cv';
 ?>
 <!-- Navigation flottante gauche avec effet liquid glass -->
 <div class="floating-nav nav-left liquid-glass rounded-full<?php if ($isCV) echo ' cv-margin-top'; ?>">
@@ -19,7 +16,7 @@ if (isset($_SERVER['SCRIPT_NAME']) && (basename($_SERVER['SCRIPT_NAME']) === 'cv
         </a>
         <a href="index.php?page=projets" class="glass-btn liquid-btn inline-block sm:hidden">Projets</a>
         <a href="index.php#contact" class="glass-btn liquid-btn inline-block sm:hidden">Contact</a>
-        <a href="cv.php" class="glass-btn liquid-btn inline-block sm:hidden">CV</a>
+        <a href="index.php?page=cv" class="glass-btn liquid-btn inline-block sm:hidden">CV</a>
     </div>
 </div>
 
@@ -29,7 +26,7 @@ if (isset($_SERVER['SCRIPT_NAME']) && (basename($_SERVER['SCRIPT_NAME']) === 'cv
         <a href="index.php" class="glass-btn hidden-mobile liquid-btn">Accueil</a>
         <a href="index.php?page=projets" class="glass-btn liquid-btn">Projets</a>
         <a href="index.php#contact" class="glass-btn liquid-btn">Contact</a>
-        <a href="cv.php" class="glass-btn liquid-btn">CV</a>
+        <a href="index.php?page=cv" class="glass-btn liquid-btn">CV</a>
     </div>
 </div>
 
