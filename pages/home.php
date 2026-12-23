@@ -112,6 +112,8 @@
         </h1>
         <div class="project-grid">
           <?php
+          $project = $projects[5];
+          include 'includes/projet-preview.php';
           $project = $projects[0];
           include 'includes/projet-preview.php';
           $project = $projects[1];
