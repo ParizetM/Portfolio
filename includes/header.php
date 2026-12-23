@@ -180,6 +180,8 @@ function animateNav(element, state) {
 
 </script>
 
+<!-- Navigation sans rechargement : à charger avant les scripts des pages -->
+<script src="assets/js/navigation.js"></script>
 <!-- Script Liquid Glass Component -->
 <script src="assets/js/liquid-glass.js"></script>
 <script src="assets/js/verre-reactif.js" defer></script>
