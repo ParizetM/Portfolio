@@ -3,5 +3,6 @@ npm-debug.log*
 yarn-error.log*
 .DS_Store
 .env
+includes/config-mail.php
 dist/
 build/

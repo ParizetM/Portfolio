@@ -274,97 +274,12 @@
           Contact
         </h1>
 
-        <!-- Informations de contact direct -->
-        <p class="text-center text-gray-400">Envoyez-moi un mail :</p>
-        <p class="text-center text-white text-xl py-4">
-          <a href="mailto:parizetm@free.fr" class="hover:text-orange-600 transition duration-300">
-            parizetm@free.fr
-          </a>
+        <p class="text-center text-gray-400 text-lg">
+          Un projet, une alternance, une question ? Écrivez-moi ici ou à
+          <a href="mailto:parizetm@free.fr" class="text-white hover:text-orange-600 transition duration-300">parizetm@free.fr</a>
         </p>
-        <p class="text-center text-gray-400">Ou remplissez le formulaire ci-dessous :</p>
 
-        <?php
-        // Récupération des données du formulaire en cas d'erreur
-        $formData = isset($_SESSION['form_data']) ? $_SESSION['form_data'] : ['name' => '', 'email' => '', 'sujet' => '', 'message' => ''];
-        unset($_SESSION['form_data']);
-        ?>
-
-        <!-- Formulaire de contact -->
-        <form action="send_contact.php" method="post" class="glass-card w-full max-w-2xl mx-auto mt-6 text-gray-300 p-5 md:p-8">
-          <div class="mb-4">
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value="<?php echo htmlspecialchars($formData['name']); ?>"
-              class="champ-verre"
-              required
-              placeholder="Votre nom"
-              maxlength="255" />
-          </div>
-          <div class="mb-4">
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value="<?php echo htmlspecialchars($formData['email']); ?>"
-              class="champ-verre"
-              required
-              placeholder="Votre adresse e-mail"
-              maxlength="255" />
-          </div>
-          <div class="mb-4">
-            <input
-              type="text"
-              id="sujet"
-              name="sujet"
-              value="<?php echo htmlspecialchars($formData['sujet']); ?>"
-              class="champ-verre"
-              required
-              placeholder="Sujet"
-              maxlength="255" />
-          </div>
-          <div class="mb-4">
-            <textarea
-              id="message"
-              name="message"
-              rows="4"
-              class="champ-verre"
-              required
-              placeholder="Votre message..."><?php echo htmlspecialchars($formData['message']); ?></textarea>
-          </div>
-          <?php
-        // Affichage des messages de succès
-        if (isset($_SESSION['contact_success'])) {
-          echo '<div class="bg-green-500/20 border border-green-500 text-green-200 px-4 py-3 rounded-lg mb-4">';
-          echo '<p>' . htmlspecialchars($_SESSION['contact_success']) . '</p>';
-          echo '</div>';
-          unset($_SESSION['contact_success']);
-        }
-
-        // Affichage des erreurs
-        if (isset($_SESSION['contact_errors'])) {
-          echo '<div class="bg-red-500/20 border border-red-500 text-red-200 px-4 py-3 rounded-lg mb-4">';
-          echo '<ul class="list-disc list-inside">';
-          foreach ($_SESSION['contact_errors'] as $error) {
-            echo '<li>' . htmlspecialchars($error) . '</li>';
-          }
-          echo '</ul>';
-          echo '</div>';
-          unset($_SESSION['contact_errors']);
-        }
-        ?>
-          <div class="flex items-center justify-center">
-            
-            <div onmousemove="followMouse(this, event)" onmouseleave="resetPosition(this)">
-              <button
-                type="submit"
-                class="btn-verre py-2 px-4">
-                Envoyer
-              </button>
-            </div>
-          </div>
-        </form>
+        <?php include 'includes/formulaire-contact.php'; ?>
       </div>
     </section>
   </div>

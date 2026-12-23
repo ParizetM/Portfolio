@@ -33,7 +33,7 @@ Pages et fiches sont des fragments, sans `<html>` ni `<head>`. Tout est exécut�
 
 Ajouter une page : créer `pages/x.php` et ajouter `x` à `$pages` dans `index.php` ; sinon, c'est la 404.
 
-`send_contact.php` envoie avec `mail()` (hébergement OVH mutualisé, le `From` doit être une adresse du domaine), puis redirige vers `#contact`. Messages et saisies passent par `$_SESSION`.
+Contact : `includes/formulaire-contact.php` (formulaire), `assets/js/contact.js` (vérification, envoi sans rechargement), `send_contact.php` (réponse JSON, ou redirection sans JavaScript), `includes/envoi-mail.php` (envoi). L'envoi passe par le SMTP d'OVH si `includes/config-mail.php` existe (non versionné, modèle : `config-mail.exemple.php`), sinon par `mail()`. En local sans ce fichier, l'envoi échoue avec un message clair. L'expéditeur doit être une adresse du domaine.
 
 ### Fragments partagés par variables globales
 

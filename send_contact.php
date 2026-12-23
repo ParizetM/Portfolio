@@ -1,94 +1,49 @@
 <?php
-// Vérifier que la requête est en POST
+// Formulaire de contact : répond en JSON à contact.js, ou redirige vers l'accueil sans JavaScript
+session_start();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: index.php?page=home');
+    header('Location: index.php');
     exit;
 }
+require 'includes/envoi-mail.php';
 
-// Récupérer et nettoyer les données du formulaire
-$name = isset($_POST['name']) ? htmlspecialchars(trim($_POST['name'])) : '';
-$email = isset($_POST['email']) ? htmlspecialchars(trim($_POST['email'])) : '';
-$sujet = isset($_POST['sujet']) ? htmlspecialchars(trim($_POST['sujet'])) : '';
-$message = isset($_POST['message']) ? htmlspecialchars(trim($_POST['message'])) : '';
-
-// Validation basique
-$errors = [];
-
-if (empty($name)) {
-    $errors[] = 'Le nom est requis.';
+$champ = fn(string $nom) => is_string($_POST[$nom] ?? null) ? trim($_POST[$nom]) : '';
+$saisie = [];
+foreach (['name' => 100, 'email' => 254, 'sujet' => 100, 'message' => 5000] as $nom => $max) {
+    $saisie[$nom] = mb_substr($champ($nom), 0, $max);
 }
 
-if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = 'Une adresse email valide est requise.';
+$erreurs = [];
+if ($saisie['name'] === '') {
+    $erreurs['name'] = 'Il me faut votre nom.';
+}
+if (!filter_var($saisie['email'], FILTER_VALIDATE_EMAIL)) {
+    $erreurs['email'] = 'Cette adresse e-mail ne semble pas valide.';
+}
+if ($saisie['message'] === '') {
+    $erreurs['message'] = 'Votre message est vide.';
+}
+if ($saisie['sujet'] === '') {
+    $saisie['sujet'] = 'Contact';
 }
 
-if (empty($sujet)) {
-    $errors[] = 'Le sujet est requis.';
-}
-
-if (empty($message)) {
-    $errors[] = 'Le message est requis.';
-}
-
-// Si pas d'erreurs, envoyer l'email
-if (empty($errors)) {
-    // Configuration de l'email
-    $to = 'martin.parizet@agfagoofay.fr'; // Votre adresse email
-    $subject = '[Portfolio Contact] ' . $sujet;
-    
-    // Corps de l'email
-    $body = "Nouveau message de contact depuis votre portfolio\n\n";
-    $body .= "Nom: $name\n";
-    $body .= "Email: $email\n";
-    $body .= "Sujet: $sujet\n\n";
-    $body .= "Message:\n$message\n";
-    
-    // Headers pour OVH mutualisé
-    // IMPORTANT: Sur OVH, le From doit être une adresse email du domaine hébergé
-    // Remplacez contact@votredomaine.fr par une vraie adresse email créée dans votre panel OVH
-    $from = 'martin.parizet@agfagoofay.fr'; // Email du domaine (à créer dans OVH)
-    
-    $headers = "From: Portfolio <$from>\r\n";
-    $headers .= "Reply-To: $name <$email>\r\n"; // L'email du visiteur pour la réponse
-    $headers .= "MIME-Version: 1.0\r\n";
-    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    $headers .= "X-Mailer: PHP/" . phpversion();
-    
-    // Envoi de l'email
-    $mailSent = mail($to, $subject, $body, $headers);
-    
-    session_start();
-    
-    if ($mailSent) {
-        // Vérifier s'il y a eu des erreurs PHP lors de l'envoi
-        $lastError = error_get_last();
-        $hasMailError = $lastError && (
-            strpos($lastError['message'], 'mail()') !== false ||
-            strpos($lastError['message'], 'Failed to connect to mailserver') !== false
-        );
-        
-        if ($hasMailError) {
-            $_SESSION['contact_success'] = 'Votre message a été soumis. Note : Le serveur mail local n\'est pas configuré, les emails ne seront envoyés qu\'en production.';
-        } else {
-            $_SESSION['contact_success'] = 'Votre message a été envoyé avec succès ! Je vous répondrai dans les plus brefs délais.';
-        }
-        header('Location: index.php?page=home#contact');
-        exit;
-    } else {
-        $errors[] = 'Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer.';
+// Champ invisible pour les humains : rempli, c'est un robot, à qui on ne dit rien
+if (!$erreurs && $champ('site') === '') {
+    try {
+        envoyer_mail($saisie['name'], $saisie['email'], $saisie['sujet'], $saisie['message']);
+    } catch (RuntimeException $e) {
+        error_log('Formulaire de contact : ' . $e->getMessage());
+        $erreurs['envoi'] = str_contains($e->getMessage(), 'config-mail.php')
+            ? 'Message non envoyé : l\'envoi n\'est pas configuré sur cette machine (includes/config-mail.php).'
+            : 'Le message n\'est pas parti. Réessayez, ou écrivez-moi directement à parizetm@free.fr.';
     }
 }
 
-// Si erreurs, rediriger avec message d'erreur
-if (!empty($errors)) {
-    session_start();
-    $_SESSION['contact_errors'] = $errors;
-    $_SESSION['form_data'] = [
-        'name' => $name,
-        'email' => $email,
-        'sujet' => $sujet,
-        'message' => $message
-    ];
-    header('Location: index.php?page=home#contact');
+if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+    http_response_code(isset($erreurs['envoi']) ? 502 : ($erreurs ? 422 : 200));
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => !$erreurs, 'erreurs' => (object) $erreurs], JSON_UNESCAPED_UNICODE);
     exit;
 }
+$_SESSION['contact'] = ['ok' => !$erreurs, 'erreurs' => $erreurs, 'saisie' => $erreurs ? $saisie : []];
+header('Location: index.php#contact');

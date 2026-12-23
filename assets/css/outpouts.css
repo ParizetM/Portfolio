@@ -7,14 +7,10 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-200: oklch(88.5% 0.062 18.334);
-    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-orange-500: oklch(70.5% 0.213 47.604);
     --color-orange-600: #FF4900;
     --color-yellow-200: oklch(94.5% 0.129 101.54);
     --color-yellow-400: #FFB822;
-    --color-green-200: oklch(92.5% 0.084 155.995);
-    --color-green-500: oklch(72.3% 0.219 149.579);
     --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-gray-400: oklch(70.7% 0.022 261.325);
     --color-stone-600: oklch(44.4% 0.011 73.639);
@@ -211,6 +207,9 @@
   }
 }
 @layer utilities {
+  .invisible {
+    visibility: hidden;
+  }
   .visible {
     visibility: visible;
   }
@@ -312,6 +311,9 @@
   }
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
   }
   .mt-12 {
     margin-top: calc(var(--spacing) * 12);
@@ -466,9 +468,6 @@
   .resize {
     resize: both;
   }
-  .list-inside {
-    list-style-position: inside;
-  }
   .list-disc {
     list-style-type: disc;
   }
@@ -525,6 +524,9 @@
   .gap-x-1 {
     column-gap: calc(var(--spacing) * 1);
   }
+  .gap-x-4 {
+    column-gap: calc(var(--spacing) * 4);
+  }
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
   }
@@ -554,10 +556,6 @@
   .rounded-xl {
     border-radius: var(--radius-xl);
   }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
   .border-2 {
     border-style: var(--tw-border-style);
     border-width: 2px;
@@ -580,20 +578,8 @@
       border-color: color-mix(in oklab, var(--color-gray-400) 30%, transparent);
     }
   }
-  .border-green-500 {
-    border-color: var(--color-green-500);
-  }
-  .border-red-500 {
-    border-color: var(--color-red-500);
-  }
   .border-stone-700 {
     border-color: var(--color-stone-700);
-  }
-  .bg-green-500\/20 {
-    background-color: color-mix(in srgb, oklch(72.3% 0.219 149.579) 20%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-green-500) 20%, transparent);
-    }
   }
   .bg-orange-600 {
     background-color: var(--color-orange-600);
@@ -602,12 +588,6 @@
     background-color: color-mix(in srgb, #FF4900 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-orange-600) 20%, transparent);
-    }
-  }
-  .bg-red-500\/20 {
-    background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 20%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-red-500) 20%, transparent);
     }
   }
   .bg-stone-700 {
@@ -675,9 +655,6 @@
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
-  }
-  .py-4 {
-    padding-block: calc(var(--spacing) * 4);
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
@@ -793,17 +770,11 @@
   .text-gray-400 {
     color: var(--color-gray-400);
   }
-  .text-green-200 {
-    color: var(--color-green-200);
-  }
   .text-orange-500 {
     color: var(--color-orange-500);
   }
   .text-orange-600 {
     color: var(--color-orange-600);
-  }
-  .text-red-200 {
-    color: var(--color-red-200);
   }
   .text-white {
     color: var(--color-white);
@@ -954,6 +925,11 @@
   .sm\:hidden {
     @media (width >= 40rem) {
       display: none;
+    }
+  }
+  .sm\:grid-cols-2 {
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .sm\:flex-row {
@@ -1369,7 +1345,7 @@ body {
 .goutte-visible > .goutte {
   opacity: 1;
 }
-[data-glisser=""], [data-glisser="pastille"] a[aria-current] {
+[data-glisser=""], [data-glisser="pastille"] a[aria-current], [data-glisser="pastille"] label:has(:checked) {
   touch-action: none;
 }
 [data-glisser] {
@@ -1377,7 +1353,7 @@ body {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-[data-glisser] a[aria-current] {
+[data-glisser] a[aria-current], [data-glisser] label:has(:checked) {
   cursor: grab;
 }
 [data-glisser].glisse, [data-glisser].glisse * {
@@ -1503,6 +1479,185 @@ body {
 .champ-verre:focus {
   outline: none;
   box-shadow: 0 2px 6px inset rgba(0, 0, 0, 0.35), 0 0 0 2px #FFB822, 0 0 18px rgba(255, 73, 0, 0.35);
+}
+.contact {
+  display: grid;
+}
+:where(.contact *) {
+  transition-property: none;
+}
+.contact > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact:not(.contact-envoye) > .contact-merci, .contact-envoye > form {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.contact-motifs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+.contact-motifs .liquid-btn {
+  color: rgb(190, 190, 190);
+  transition: color 0.2s ease;
+}
+.contact-motifs .liquid-btn:hover, .contact-motifs .liquid-btn:has(:checked) {
+  color: white;
+}
+.contact-motifs .liquid-btn:has(:focus-visible) {
+  outline: 2px solid #FFB822;
+  outline-offset: -2px;
+}
+.contact-motifs input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.champ {
+  position: relative;
+}
+.champ .champ-verre {
+  padding: 1.6rem 2.5rem 0.55rem 1rem;
+}
+.champ textarea {
+  display: block;
+  min-height: 8.5rem;
+  resize: none;
+}
+.champ label {
+  position: absolute;
+  top: 1.05rem;
+  left: 1rem;
+  color: rgb(170, 170, 170);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+.champ-verre:focus + label, .champ-verre:not(:placeholder-shown) + label {
+  transform: translateY(-0.6rem) scale(0.75);
+}
+.champ-verre:focus + label {
+  color: #FFB822;
+}
+.champ .champ-verre::placeholder {
+  color: transparent;
+  transition: color 0.2s ease;
+}
+.champ .champ-verre:focus::placeholder {
+  color: rgb(130, 130, 130);
+}
+.champ::after {
+  content: "✓";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #FFB822;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.champ-bon::after {
+  opacity: 1;
+  transform: none;
+}
+.champ-faux .champ-verre {
+  box-shadow: 0 2px 6px inset rgba(0, 0, 0, 0.35), 0 0 0 2px #FF6B57;
+}
+.champ-erreur {
+  min-height: 1.6rem;
+  padding: 0.2rem 1rem 0;
+  font-size: 0.8rem;
+  color: #FF9A8A;
+}
+.contact-echec:not(:empty) {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  color: #FFC2B8;
+  background: rgba(255, 73, 40, 0.14);
+}
+.contact-piege {
+  position: absolute;
+  left: -9999px;
+}
+.contact-envoyer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-inline: auto;
+  padding: 0.7rem 1.75rem;
+}
+.contact-avion {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.contact-envoyer:hover .contact-avion {
+  transform: translate(3px, -3px) rotate(8deg);
+}
+.contact-envoyer.envoi {
+  cursor: progress;
+}
+.contact-envoyer.envoi .contact-avion {
+  animation: avion 0.9s ease-in-out infinite;
+}
+@keyframes avion {
+  0% {
+    transform: translate(-10px, 10px);
+    opacity: 0;
+  }
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translate(12px, -12px);
+    opacity: 0;
+  }
+}
+.contact-merci {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  outline: none;
+}
+.contact-merci svg {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 0.5rem;
+}
+.contact-merci circle, .contact-merci path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.contact-envoye .contact-merci :is(circle, path) {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s ease 0.2s;
+}
+.contact-envoye .contact-merci path {
+  transition: stroke-dashoffset 0.35s ease 0.7s;
+}
+.contact-encore {
+  margin-top: 0.75rem;
+  color: #FFB822;
+  cursor: pointer;
+}
+.contact-encore:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact *, .contact *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 .nav-left {
   left: 20px;

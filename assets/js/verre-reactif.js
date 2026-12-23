@@ -5,7 +5,7 @@
  *    (variables --lx / --ly, lues par styles.css).
  * 2. Lentille : dans un conteneur [data-goutte], une pastille de verre va d'un élément
  *    .liquid-btn à l'autre. Elle se soulève, réfracte les textes qu'elle survole, puis se pose.
- *    Elle se repose sur l'élément [aria-current], s'il existe.
+ *    Elle se repose sur l'élément [aria-current] ou le bouton radio coché, s'il existe.
  *    Avec data-glisser, on peut l'attraper (souris ou doigt) et la lâcher sur un lien pour l'ouvrir.
  *    La nav n'est jamais rechargée (voir navigation.js) : le mouvement continue d'une page à l'autre.
  *    Réfraction sur Chromium seulement ; ailleurs, même mouvement sans déformation.
@@ -185,7 +185,7 @@
     }
     // data-repos="mobile" : lien actif seulement quand la nav de droite est masquée
     const petit = matchMedia("(max-width: 768px)");
-    const actif = () => [...zone.querySelectorAll("[aria-current]")]
+    const actif = () => [...zone.querySelectorAll("[aria-current], .liquid-btn:has(:checked)")]
       .find((el) => el.offsetWidth && (el.dataset.repos !== "mobile" || petit.matches));
     const occupee = () => prise?.active || ouverture;
     const repos = () => { if (!occupee()) aller(actif() ?? null); };
@@ -196,6 +196,7 @@
       el.addEventListener("blur", repos);
     });
     zone.addEventListener("pointerleave", repos);
+    zone.addEventListener("change", repos); // boutons radio
     // Les boutons changent de taille quand la police arrive : la goutte se recale
     const tailles = new ResizeObserver(() => {
       if (tourne) return; // en mouvement, la cible est déjà remesurée à chaque image
@@ -221,7 +222,7 @@
 
     /* ---------- Attraper la pastille ---------- */
     if (!("glisser" in zone.dataset)) return;
-    const liens = () => [...zone.querySelectorAll("a.liquid-btn")].filter((el) => el.offsetWidth);
+    const liens = () => [...zone.querySelectorAll("a.liquid-btn, label.liquid-btn")].filter((el) => el.offsetWidth);
 
     // Position voulue sous le doigt, bornée aux liens ; la taille est celle du plus proche
     function suivre() {
