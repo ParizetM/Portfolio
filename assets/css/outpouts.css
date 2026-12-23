@@ -1714,12 +1714,58 @@ body {
 .leger .floating-nav, .leger .liquid-glass-surface, .leger .glass-card {
   background: rgba(48, 48, 48, 0.96);
 }
-.cv-margin-top {
-  margin-top: 40px;
+.floating-nav {
+  --repli: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (max-width: 640px) {
-  .cv-margin-top {
-    margin-top: 80px;
+.nav-left {
+  transition: left var(--repli), top var(--repli), margin-top var(--repli), transform var(--repli), padding var(--repli);
+}
+.nav-right {
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.nav-left .nav-content, .nav-left .nav-content > *:not(.goutte), .nav-left .nav-content > a > * {
+  transition: gap var(--repli), max-width var(--repli), width var(--repli), height var(--repli), padding var(--repli), opacity 0.2s ease, visibility 0.45s;
+}
+.nav-left .glass-btn, .nav-left button {
+  max-width: 4.5rem;
+  white-space: nowrap;
+}
+.nav-left a > span {
+  max-width: 9rem;
+}
+.nav-left.nav-cv {
+  margin-top: 40px;
+  padding: 0;
+}
+.nav-left.nav-cv .nav-content, .nav-left.nav-cv .nav-content > a {
+  gap: 0;
+}
+.nav-left.nav-cv .nav-content > a:not(.glass-btn) {
+  padding: 8px;
+}
+.nav-left.nav-cv .nav-content > a > img {
+  width: 2rem;
+  height: 2rem;
+}
+.nav-left.nav-cv .glass-btn, .nav-cv button, .nav-cv a > span {
+  max-width: 0;
+  padding-inline: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+.nav-right.nav-cv, .nav-cv .goutte {
+  opacity: 0;
+}
+.nav-right.nav-cv {
+  visibility: hidden;
+}
+@media (max-width: 768px) {
+  .nav-left.nav-cv {
+    left: 10px;
+    top: 15px;
+    margin-top: 0;
+    transform: translateX(0);
   }
 }
 #competences {

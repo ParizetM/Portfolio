@@ -148,7 +148,7 @@
     copierLienActif(page, ".floating-nav a");
     const navs = page.querySelectorAll(".floating-nav");
     document.querySelectorAll(".floating-nav").forEach((nav, i) =>
-      nav.classList.toggle("cv-margin-top", !!navs[i]?.classList.contains("cv-margin-top")));
+      nav.classList.toggle("nav-cv", !!navs[i]?.classList.contains("nav-cv")));
 
     if (surPlace) {
       copierLienActif(nouveau, "#filters-content a");

@@ -5,13 +5,13 @@
 $actif = fn(...$pages) => in_array($page, $pages, true) ? 'aria-current="page"' : '';
 ?>
 <!-- Navigation flottante gauche avec effet liquid glass -->
-<div class="floating-nav nav-left liquid-glass rounded-full<?= $page === 'cv' ? ' cv-margin-top' : '' ?>">
+<div class="floating-nav nav-left liquid-glass rounded-full<?= $page === 'cv' ? ' nav-cv' : '' ?>">
     <div class="nav-content" data-goutte data-glisser>
         <button onclick="window.history.back()" class="hidden-mobile liquid-btn">
             <img src="assets/icons/arrow_back.svg" alt="Retour" class="w-5 h-5 " />
         </button>
         <a href="index.php" class=" liquid-btn flex items-center gap-2" data-repos="mobile" <?= $actif('home') ?>>
-            <img src="assets/icons/Avatar-rounded.svg" alt="Avatar" class="w-5 h-5 md:w-8 md:h-8 " />
+            <img src="assets/icons/Avatar-rounded.svg" alt="Accueil" class="w-5 h-5 md:w-8 md:h-8 " />
             <span class="font-bold text-lg whitespace-nowrap ">Martin Parizet</span>
         </a>
         <a href="index.php?page=projets" class="glass-btn liquid-btn inline-block sm:hidden" <?= $actif('projets', 'projet') ?>>Projets</a>
@@ -21,7 +21,7 @@ $actif = fn(...$pages) => in_array($page, $pages, true) ? 'aria-current="page"' 
 </div>
 
 <!-- Navigation flottante droite avec effet liquid glass -->
-<div class="floating-nav nav-right liquid-glass rounded-full hidden-mobile<?= $page === 'cv' ? ' cv-margin-top' : '' ?>">
+<div class="floating-nav nav-right liquid-glass rounded-full hidden-mobile<?= $page === 'cv' ? ' nav-cv' : '' ?>">
     <div class="nav-content" data-goutte data-glisser>
         <a href="index.php" class="glass-btn hidden-mobile liquid-btn" <?= $actif('home') ?>>Accueil</a>
         <a href="index.php?page=projets" class="glass-btn liquid-btn" <?= $actif('projets', 'projet') ?>>Projets</a>

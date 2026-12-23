@@ -74,6 +74,7 @@ Le nom du fichier SVG fait office d'identifiant, casse comprise : la techno `Vue
 - `.glass-card` : cartes et panneaux en verre, en CSS seul. À préférer à `.liquid-glass` pour les blocs. `.btn-verre` : bouton d'action. `.champ-verre` : champ de formulaire. `.puce` : étiquette techno.
 - `.timeline` : parcours de `home.php`. Les `.timeline-item` alternent gauche / droite automatiquement ; une seule colonne sur mobile.
 - `.circle` : halos flous en arrière-plan.
+- `.nav-cv` : nav repliée sur la page CV (seule l'icône reste, lien vers l'accueil). Posée par `header.php`, reprise par `navigation.js`.
 - `.liquid-glass` : verre flottant (nav). Le CSS (`--bord-verre`) marche partout ; `liquid-glass.js` ajoute la réfraction du bord, sur Chromium seulement.
 - `assets/js/navigation.js` : changement de page sans rechargement. Seul `#contenu` (`index.php`) est remplacé, la nav reste en place ; d'un filtre à l'autre, seule `.project-grid` change. Les scripts des pages sont relancés à chaque affichage : ils ne doivent pas dépendre de `DOMContentLoaded` seul, et leurs écouteurs sur `window` ou `document` prennent `{ signal: window.vieDePage?.signal }`. Événement `contenu:change` après chaque changement.
 - `assets/js/mode-leger.js` : retire flou et réfraction (`html.leger`) si l'appareil ne suit pas. Une nouvelle animation coûteuse doit appeler `window.modeLeger?.image(ms)` à chaque image.
