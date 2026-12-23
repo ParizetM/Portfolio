@@ -30,8 +30,8 @@ $fileNames = array_map(function ($file) {
                 </svg>
             </div>
         </div>
-        <div id="filters-content" class="flex flex-wrap p-2 gap-3 justify-center w-full max-w-4xl mx-auto bg-stone-600/30 rounded-lg transition-all duration-300">
-            <a href="index.php?page=projets" class="<?= !isset($_GET['techno']) ? 'bg-gradient-to-r from-orange-600 to-yellow-400' : 'bg-stone-700 hover:bg-stone-600' ?> py-2 px-4 rounded-full transition duration-300 text-white">
+        <div id="filters-content" class="flex flex-wrap p-4 gap-x-1 gap-y-2 justify-center w-full max-w-4xl mx-auto glass-card transition-all duration-300" data-goutte data-glisser="pastille">
+            <a href="index.php?page=projets" class="puce liquid-btn flex items-center" <?= !isset($_GET['techno']) ? 'aria-current="true"' : '' ?>>
                 Tous
             </a>
             <?php
@@ -44,11 +44,12 @@ $fileNames = array_map(function ($file) {
                 $nom_techno = $fileName;
                 include 'includes/badge-techno.php';
             }
+            $isActive = false; // ne concerne pas les technos des cartes
             ?>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+    <div class="project-grid px-4">
         <?php
         $projectCount = 0;
 
@@ -62,9 +63,9 @@ $fileNames = array_map(function ($file) {
         }
 
         if ($projectCount === 0) {
-            echo '<div class="col-span-2 text-center py-12">';
+            echo '<div class="col-span-full text-center py-12">';
             echo '<p class="text-gray-400 text-xl">Aucun projet ne correspond à ce filtre.</p>';
-            echo '<a href="index.php?page=projets" class="inline-block mt-4 bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-4 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">Voir tous les projets</a>';
+            echo '<a href="index.php?page=projets" class="inline-block mt-4 btn-verre py-2 px-4">Voir tous les projets</a>';
             echo '</div>';
         }
         ?>

@@ -67,7 +67,7 @@
             <a href="https://des-mineurs.agfagoofay.fr" class="minecraft-btn mx-auto w-full text-center text-white truncate p-1 pl-20 pr-20 border-2 border-b-4 hover:text-yellow-200 transition-none">Jouer</a>
 
             </div>
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
 
                 <div class="mb-4">
                     <h3 class="text-gray-400 mb-1">Période</h3>
@@ -120,7 +120,7 @@
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Fonctionnalités</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/grid_3x3_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -132,7 +132,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/favorite_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -144,7 +144,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/timer_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -156,7 +156,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/celebration_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -202,7 +202,7 @@
         <!-- Challenges and Solutions -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Défis & Solutions</h2>
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 1: Algorithme de génération du tableau de jeu</h3>
                 <p class="text-gray-300 mb-4">
                     L'un des défis majeurs a été de créer un algorithme qui génère aléatoirement les bombes tout en garantissant que la première case cliquée par le joueur ne contienne jamais de bombe, ce qui aurait rendu l'expérience de jeu frustrante.
@@ -213,7 +213,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 2: Révélation automatique des cases vides</h3>
                 <p class="text-gray-300 mb-4">
                     La fonctionnalité qui dévoile automatiquement les cases adjacentes lorsqu'une case vide est cliquée a été particulièrement complexe à implémenter, nécessitant un algorithme récursif efficace.
@@ -224,7 +224,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 3: Compatibilité avec les appareils mobiles</h3>
                 <p class="text-gray-300 mb-4">
                     Une limitation technique importante a été l'incompatibilité de certaines fonctionnalités JavaScript avec les navigateurs mobiles, empêchant le jeu de fonctionner correctement sur smartphones et tablettes.
@@ -239,7 +239,7 @@
         <!-- What I learned -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Ce que j'ai appris</h2>
-            <div class="bg-gradient-to-r from-stone-800/50 to-stone-700/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <p class="text-gray-300 mb-4">
                     Ce projet, bien que relativement court, a été incroyablement enrichissant sur le plan technique et créatif, me permettant de développer plusieurs compétences clés.
                 </p>
@@ -267,7 +267,7 @@
 
         <!-- Navigation back to projects -->
         <div class="text-center">
-            <a href="index.php?page=projets" class="inline-block bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-6 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">
+            <a href="index.php?page=projets" class="inline-block btn-verre py-2 px-6">
                 Voir tous mes projets
             </a>
         </div>

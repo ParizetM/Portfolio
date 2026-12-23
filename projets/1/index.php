@@ -44,7 +44,7 @@
                     <img src="projets/1/medias/accueil-1.png" alt="Capture d'écran de FireVerif" class="rounded-lg shadow-lg w-full object-cover h-auto hover:opacity-75 transition duration-300">
                 </a>
             </div>
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <h2 class="text-2xl font-bold mb-4 text-orange-500">Détails du projet</h2>
 
                 <div class="mb-4">
@@ -97,7 +97,7 @@
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Fonctionnalités</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                     <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/local_shipping_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -109,7 +109,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                     <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/monitoring_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -121,7 +121,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                     <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/report_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -133,7 +133,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                     <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/delivery_truck_speed_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -145,7 +145,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                     <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/pdf.svg" alt="">
@@ -194,7 +194,7 @@
         <!-- Challenges and Solutions -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Défis & Solutions</h2>
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 1: Développement sur l'environnement de production</h3>
                 <p class="text-gray-300 mb-4">
                     Un défi majeur a été de devoir travailler directement sur le serveur de production, nécessitant une vigilance constante pour éviter toute perturbation du service lors des mises à jour et des modifications.
@@ -205,7 +205,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 2: Respect des normes de sécurité du SDIS 44</h3>
                 <p class="text-gray-300 mb-4">
                     Le projet devait répondre à des exigences strictes en matière de sécurité des données, conformément aux normes établies par le SDIS 44, un organisme public manipulant des informations sensibles.
@@ -216,7 +216,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 3: Adaptation aux besoins spécifiques des pompiers</h3>
                 <p class="text-gray-300 mb-4">
                     Comprendre et intégrer les besoins particuliers des pompiers a représenté un défi important. L'application devait être suffisamment intuitive pour être utilisée rapidement dans le contexte parfois stressant d'une caserne, tout en étant complète et précise.
@@ -231,7 +231,7 @@
         <!-- What I learned -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Ce que j'ai appris</h2>
-            <div class="bg-gradient-to-r from-stone-800/50 to-stone-700/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <p class="text-gray-300 mb-4">
                     Ce stage a été une expérience extrêmement enrichissante qui m'a permis d'appliquer mes connaissances théoriques dans un contexte professionnel concret et de développer de nouvelles compétences.
                 </p>
@@ -260,7 +260,7 @@
 
         <!-- Navigation back to projects -->
         <div class="text-center">
-            <a href="index.php?page=projets" class="inline-block bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-6 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">
+            <a href="index.php?page=projets" class="inline-block btn-verre py-2 px-6">
                 Voir tous mes projets
             </a>
         </div>

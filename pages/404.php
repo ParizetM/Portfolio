@@ -10,7 +10,7 @@
             <p class="text-gray-400 mb-6">Désolé, la page que vous cherchez n'existe pas ou a été déplacée.</p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="index.php?page=home" class="bg-gradient-to-r from-orange-600 to-yellow-400 py-3 px-6 rounded-full text-white font-semibold hover:shadow-lg transition">Retour à l'accueil</a>
+                <a href="index.php?page=home" class="btn-verre py-3 px-6">Retour à l'accueil</a>
                 <a href="index.php?page=projets" class="bg-stone-700 hover:bg-stone-600 py-3 px-6 rounded-full text-white transition">Voir mes projets</a>
             </div>
 
@@ -21,7 +21,7 @@
             <!-- Mini aperçu des derniers projets (inspiré de home.php) -->
             <?php
             $count = 0;
-            echo '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">';
+            echo '<div class="project-grid text-left">';
             foreach ($projects as $project) {
                 if ($count >= 2) break;
                 $count++;

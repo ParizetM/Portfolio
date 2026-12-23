@@ -40,7 +40,7 @@
                     <img src="<?= $mainImage ?>" alt="L'éditeur de bande rythmo d'AgfaRythmo" class="rounded-lg shadow-lg w-full object-cover h-auto hover:opacity-75 transition duration-300">
                 </a>
             </div>
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <h2 class="text-2xl font-bold mb-4 text-orange-500">Détails du projet</h2>
 
                 <div class="mb-4">
@@ -96,7 +96,7 @@
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Fonctionnalités</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/subtitles_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -108,7 +108,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/auto_awesome_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -120,7 +120,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/graphic_eq_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -132,7 +132,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/groups_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -144,7 +144,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/download_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -156,7 +156,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/translate_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -198,7 +198,7 @@
         <!-- Challenges and Solutions -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Défis & Solutions</h2>
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 1: Garantir que la vidéo exportée soit identique à l'aperçu</h3>
                 <p class="text-gray-300 mb-4">
                     L'utilisateur cale sa bande au centième de seconde dans le navigateur. Si l'export vidéo est généré par un rendu serveur écrit séparément, le moindre écart de police, d'espacement ou de synchronisation trahit son travail — et il faut maintenir deux fois la même logique d'affichage, avec la certitude qu'elles finiront par diverger.
@@ -209,7 +209,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 2: Un pipeline d'IA trop lent pour être utilisable</h3>
                 <p class="text-gray-300 mb-4">
                     L'extraction complète des dialogues tourne à environ deux fois le temps réel : quarante-cinq minutes de calcul pour un épisode de vingt-deux minutes, avec des bornes précises à trois dixièmes de seconde près seulement. Impossible de la lancer systématiquement, et pas assez précise pour du calage fin.
@@ -220,7 +220,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 3: La bande se figeait sur mobile</h3>
                 <p class="text-gray-300 mb-4">
                     Sur tablette et sur téléphone, la bande pouvait se figer définitivement pendant que la vidéo continuait, sans autre solution que de recharger la page. Un défaut rédhibitoire pour un outil censé fonctionner sur tout appareil, et difficile à diagnostiquer car il ne se produisait jamais sur ma machine de développement.
@@ -235,7 +235,7 @@
         <!-- What I learned -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Ce que j'ai appris</h2>
-            <div class="bg-gradient-to-r from-stone-800/50 to-stone-700/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <p class="text-gray-300 mb-4">
                     C'est le projet qui m'a le plus fait progresser, parce que personne n'était là pour prendre les décisions à ma place. Chaque choix technique, chaque abandon de fonctionnalité et chaque incident en production ont été les miens, du premier commit jusqu'à la mise en ligne.
                 </p>
@@ -266,7 +266,7 @@
 
         <!-- Navigation back to projects -->
         <div class="text-center">
-            <a href="index.php?page=projets" class="inline-block bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-6 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">
+            <a href="index.php?page=projets" class="inline-block btn-verre py-2 px-6">
                 Voir tous mes projets
             </a>
         </div>

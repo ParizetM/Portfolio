@@ -44,7 +44,7 @@
             </div>
 
             </div>
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
 
                 <div class="mb-4">
                     <h3 class="text-gray-400 mb-1">Période</h3>
@@ -95,7 +95,7 @@
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Fonctionnalités</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/grid_3x3_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -107,7 +107,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/favorite_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -119,7 +119,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/timer_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -131,7 +131,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/celebration_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -165,7 +165,7 @@
         <!-- What I learned / Compétences -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Ce que j'ai appris</h2>
-            <div class="bg-gradient-to-r from-stone-800/50 to-stone-700/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <p class="text-gray-300 mb-4">
                     Ce projet de ticketing a permis de renforcer plusieurs compétences techniques et transversales en travaillant en équipe sur un contexte proche du terrain.
                 </p>
@@ -193,7 +193,7 @@
         </section>
 
         <div class="text-center">
-            <a href="index.php?page=projets" class="inline-block bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-6 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">
+            <a href="index.php?page=projets" class="inline-block btn-verre py-2 px-6">
                 Voir tous mes projets
             </a>
         </div>

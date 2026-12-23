@@ -17,6 +17,7 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
             'type' => $data[5],
             'technologies' => array_map('trim', explode('&', $data[6])), // Séparer les technologies par le caractère '&' et supprimer les espaces,
             'logo' => $data[7],
+            'image' => trim($data[8] ?? ''), // Capture affichée sur la carte (optionnelle)
         ];
     }
     fclose($handle);

@@ -43,7 +43,7 @@
                     <img src="projets/0/medias/dashboard.png" alt="Capture d'écran de Montaza" class="rounded-lg shadow-lg w-full object-cover h-auto hover:opacity-75 transition duration-300">
                 </a>
             </div>
-            <div class="bg-stone-800/50 p-6 liquid-glass rounded-lg ">
+            <div class="glass-card p-6">
                 <h2 class="text-2xl font-bold mb-4 text-orange-500">Détails du projet</h2>
 
                 <div class="mb-4">
@@ -93,7 +93,7 @@
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Fonctionnalités</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/groups_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -105,7 +105,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/package_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -118,7 +118,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/request_quote_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -131,7 +131,7 @@
                     </p>
                 </div>
 
-                <div class="bg-stone-800/50 p-6 rounded-lg">
+                <div class="glass-card p-6">
                     <div class="flex items-center mb-4">
                         <div class="bg-orange-600 p-2 rounded-lg mr-4">
                             <img src="assets/icons/local_shipping_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="">
@@ -169,7 +169,7 @@
         <!-- Challenges and Solutions -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Défis & Solutions</h2>
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 1: Harmonisation des besoins utilisateurs</h3>
                 <p class="text-gray-300 mb-4">
                     La principale difficulté a été de bien comprendre les besoins spécifiques des utilisateurs dans cette entreprise. Chaque employé avait des attentes différentes en fonction de son rôle, ce qui a nécessité une analyse approfondie pour concevoir une solution adaptée à tous, tout en restant simple et intuitive.
@@ -180,7 +180,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg mb-6">
+            <div class="glass-card p-6 mb-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 2: Gestion autonome du projet</h3>
                 <p class="text-gray-300 mb-4">
                     En tant que seul développeur sur ce projet d'envergure, j'ai dû assumer toutes les responsabilités, de l'analyse des besoins au déploiement final, en passant par la phase de développement et de test. La charge de travail était considérable et exigeait une organisation exemplaire.
@@ -191,7 +191,7 @@
                 </p>
             </div>
 
-            <div class="bg-stone-800/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <h3 class="text-xl font-bold text-orange-500 mb-3">Défi 3: Modélisation complexe des stocks</h3>
                 <p class="text-gray-300 mb-4">
                     La gestion des stocks a posé un défi technique complexe en raison de la variété des produits et des unités de mesure employées. Par exemple, certains tuyaux étaient mesurés en mètres linéaires, mais stockés sous forme de segments de longueurs variées (par exemple, 4 tuyaux de 6m et 3 tuyaux de 4m). Cette diversité nécessitait une solution capable de gérer à la fois les unités globales et les détails spécifiques des segments.
@@ -206,7 +206,7 @@
         <!-- What I learned -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold mb-6 text-white">Ce que j'ai appris</h2>
-            <div class="bg-gradient-to-r from-stone-800/50 to-stone-700/50 p-6 rounded-lg">
+            <div class="glass-card p-6">
                 <p class="text-gray-300 mb-4">
                     Ce projet d'alternance a été extrêmement formateur, tant sur le plan technique que sur le plan humain et professionnel. Il m'a permis de développer des compétences essentielles qui me serviront tout au long de ma carrière.
                 </p>
@@ -234,7 +234,7 @@
 
         <!-- Navigation back to projects -->
         <div class="text-center">
-            <a href="index.php?page=projets" class="inline-block bg-gradient-to-r from-orange-600 to-orange-600 py-2 px-6 rounded-full transition duration-300 hover:shadow-lg hover:to-yellow-400 text-white">
+            <a href="index.php?page=projets" class="inline-block btn-verre py-2 px-6">
                 Voir tous mes projets
             </a>
         </div>
