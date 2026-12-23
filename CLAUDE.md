@@ -72,7 +72,7 @@ Le nom du fichier SVG fait office d'identifiant, casse comprise : la techno `Vue
 
 - Thème sombre. Couleurs redéfinies dans `@theme` : `orange-600` #FF4900, `yellow-400` #FFB822, `stone-700` #3C3C3C, `stone-800` #242424. Accent habituel : dégradé `from-orange-600 to-yellow-400`.
 - `.glass-card` : cartes et panneaux en verre, en CSS seul. À préférer à `.liquid-glass` pour les blocs. `.btn-verre` : bouton d'action. `.champ-verre` : champ de formulaire. `.puce` : étiquette techno.
-- `.timeline` : parcours de `home.php`. Les `.timeline-item` alternent gauche / droite automatiquement ; une seule colonne sur mobile.
+- Parcours de l'accueil : textes et dates dans les tableaux en tête de `includes/section-parcours.php`. Deux colonnes `.parcours-colonne` (expériences en orange, formations en jaune), l'une sous l'autre sous 1024 px. Le tri se fait en CSS (`:has(:checked)`) ; `assets/js/parcours.js` n'ajoute que l'animation.
 - `.circle` : halos flous en arrière-plan.
 - `.nav-cv` : nav repliée sur la page CV (seule l'icône reste, lien vers l'accueil). Posée par `header.php`, reprise par `navigation.js`.
 - `.liquid-glass` : verre flottant (nav). Le CSS (`--bord-verre`) marche partout ; `liquid-glass.js` ajoute la réfraction du bord, sur Chromium seulement.
