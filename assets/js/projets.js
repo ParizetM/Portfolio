@@ -28,20 +28,14 @@
                     filtersContainer.style.zIndex = '1000';
                     filtersContainer.style.width = 'auto';
                     filtersContainer.style.maxWidth = '90vw';
-                    filtersContainer.classList.add('shadow-lg');
                     // Afficher le chevron et permettre le collapse
                     chevronIcon.classList.remove('hidden');
                     filtersHeader.style.cursor = 'pointer';
 
                     // Collapse automatiquement quand sticky
                     collapseFilters();
-                    if (window.liquidGlassManager) {
-                        // Appliquer l'effet liquid glass
-                        window.liquidGlassManager.applyEffect(filtersHeader);
-                    } else {
-                        filtersHeader.classList.add('liquid-glass-fallback');
-                        filtersContent.classList.add('liquid-glass-fallback');;
-                    }
+                    // Appliquer l'effet liquid glass
+                    window.liquidGlassManager?.applyEffect(filtersHeader);
 
 
                 }
@@ -58,19 +52,13 @@
                     filtersContainer.style.zIndex = 'auto';
                     filtersContainer.style.width = 'auto';
                     filtersContainer.style.maxWidth = 'none';
-                    filtersContainer.classList.remove('shadow-lg');
 
                     // Cacher le chevron et déployer les filtres
                     chevronIcon.classList.add('hidden');
                     expandFilters();
-                    if (window.liquidGlassManager) {
-                        // Retirer l'effet liquid glass
-                        window.liquidGlassManager.removeEffect(filtersHeader);
-                        window.liquidGlassManager.removeEffect(filtersContent);
-                    } else {
-                        filtersHeader.classList.remove('liquid-glass-fallback');
-                        filtersContent.classList.remove('liquid-glass-fallback');
-                    }
+                    // Retirer l'effet liquid glass
+                    window.liquidGlassManager?.removeEffect(filtersHeader);
+                    window.liquidGlassManager?.removeEffect(filtersContent);
                 }
             }
 
@@ -140,7 +128,7 @@
             }
 
             // Écouter le scroll
-            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('scroll', handleScroll, { signal: window.vieDePage?.signal });
 
             // Recalculer la position lors du redimensionnement
             window.addEventListener('resize', () => {
@@ -148,5 +136,5 @@
                 if (isSticky) {
                     deactivateStickyMode();
                 }
-            });
+            }, { signal: window.vieDePage?.signal });
         }

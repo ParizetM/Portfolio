@@ -1,56 +1,38 @@
 
 
 <?php
-// Ajout d'une classe spéciale si on est sur la page CV
-$isCV = $page === 'cv';
+// Attend $page. Lien actif : la pastille de verre de la nav s'y repose
+$actif = fn(...$pages) => in_array($page, $pages, true) ? 'aria-current="page"' : '';
 ?>
 <!-- Navigation flottante gauche avec effet liquid glass -->
-<div class="floating-nav nav-left liquid-glass rounded-full<?php if ($isCV) echo ' cv-margin-top'; ?>">
-    <div class="nav-content">
+<div class="floating-nav nav-left liquid-glass rounded-full<?= $page === 'cv' ? ' cv-margin-top' : '' ?>">
+    <div class="nav-content" data-goutte data-glisser>
         <button onclick="window.history.back()" class="hidden-mobile liquid-btn">
             <img src="assets/icons/arrow_back.svg" alt="Retour" class="w-5 h-5 " />
         </button>
-        <a href="index.php" class=" liquid-btn flex items-center gap-2">
+        <a href="index.php" class=" liquid-btn flex items-center gap-2" data-repos="mobile" <?= $actif('home') ?>>
             <img src="assets/icons/Avatar-rounded.svg" alt="Avatar" class="w-5 h-5 md:w-8 md:h-8 " />
             <span class="font-bold text-lg whitespace-nowrap ">Martin Parizet</span>
         </a>
-        <a href="index.php?page=projets" class="glass-btn liquid-btn inline-block sm:hidden">Projets</a>
+        <a href="index.php?page=projets" class="glass-btn liquid-btn inline-block sm:hidden" <?= $actif('projets', 'projet') ?>>Projets</a>
         <a href="index.php#contact" class="glass-btn liquid-btn inline-block sm:hidden">Contact</a>
-        <a href="index.php?page=cv" class="glass-btn liquid-btn inline-block sm:hidden">CV</a>
+        <a href="index.php?page=cv" class="glass-btn liquid-btn inline-block sm:hidden" <?= $actif('cv') ?>>CV</a>
     </div>
 </div>
 
 <!-- Navigation flottante droite avec effet liquid glass -->
-<div class="floating-nav nav-right liquid-glass rounded-full hidden-mobile<?php if ($isCV) echo ' cv-margin-top'; ?>">
-    <div class="nav-content">
-        <a href="index.php" class="glass-btn hidden-mobile liquid-btn">Accueil</a>
-        <a href="index.php?page=projets" class="glass-btn liquid-btn">Projets</a>
+<div class="floating-nav nav-right liquid-glass rounded-full hidden-mobile<?= $page === 'cv' ? ' cv-margin-top' : '' ?>">
+    <div class="nav-content" data-goutte data-glisser>
+        <a href="index.php" class="glass-btn hidden-mobile liquid-btn" <?= $actif('home') ?>>Accueil</a>
+        <a href="index.php?page=projets" class="glass-btn liquid-btn" <?= $actif('projets', 'projet') ?>>Projets</a>
         <a href="index.php#contact" class="glass-btn liquid-btn">Contact</a>
-        <a href="index.php?page=cv" class="glass-btn liquid-btn">CV</a>
+        <a href="index.php?page=cv" class="glass-btn liquid-btn" <?= $actif('cv') ?>>CV</a>
     </div>
 </div>
 
 <!-- Script pour l'effet de suivi de souris plus fluide -->
 <script>
 const navStates = new WeakMap();
-
-// Fonction pour appliquer l'effet liquid glass aux boutons au hover
-function setupButtonLiquidGlass() {
-    const buttons = document.querySelectorAll('.liquid-btn');
-    
-    buttons.forEach(button => {
-        const add = () => button.classList.add('liquid-glass');
-        const remove = () => {
-            button.classList.remove('liquid-glass');
-            if (window.liquidGlassManager?.removeEffect) window.liquidGlassManager.removeEffect(button);
-            button.style.cssText = '';
-        };
-        button.addEventListener('mouseenter', add);
-        button.addEventListener('mouseleave', remove);
-        button.addEventListener('touchstart', add, {passive: true});
-        ['touchend', 'touchcancel'].forEach(e => button.addEventListener(e, remove, {passive: true}));
-    });
-}
 
 // Fonction pour appliquer les événements followMouse à tous les éléments liquid-glass
 function setupLiquidGlassEvents() {
@@ -73,7 +55,6 @@ function setupLiquidGlassEvents() {
 
 // Initialiser les effets après le chargement du DOM
 document.addEventListener('DOMContentLoaded', function() {
-    setupButtonLiquidGlass();
     setupLiquidGlassEvents();
     
     // Observer les changements dans le DOM pour les nouveaux éléments liquid-glass
@@ -130,6 +111,8 @@ document.addEventListener('DOMContentLoaded', function() {
  * - navStates : Map stockant l'état d'animation de chaque élément (position actuelle, cible, etc.).
  */
 function followMouse(element, event) {
+    // Au tactile, un appui simule un mouvement de souris : pas de suivi
+    if (!window.matchMedia('(hover: hover)').matches) return;
     if (!navStates.has(element)) {
         navStates.set(element, { targetX: 0, targetY: 0, currentX: 0, currentY: 0, animating: false });
     }
@@ -168,6 +151,7 @@ function resetPosition(element) {
 }
 
 function animateNav(element, state) {
+    // Propriété translate, et non transform : sur mobile, transform sert à centrer la nav
     // Limiter le déplacement maximal à 5% de la taille de l'élément
     const rect = element.getBoundingClientRect();
     const maxOffsetX = rect.width * 0.017;
@@ -182,32 +166,19 @@ function animateNav(element, state) {
     state.currentX += (state.targetX - state.currentX) * lerpFactor;
     state.currentY += (state.targetY - state.currentY) * lerpFactor;
 
-    element.style.transform = `translate(${state.currentX}px, ${state.currentY}px)`;
+    element.style.translate = `${state.currentX}px ${state.currentY}px`;
 
     if (Math.abs(state.currentX - state.targetX) > 0.5 || Math.abs(state.currentY - state.targetY) > 0.5) {
         requestAnimationFrame(() => animateNav(element, state));
     } else {
         state.currentX = state.targetX;
         state.currentY = state.targetY;
-        element.style.transform = `translate(${state.currentX}px, ${state.currentY}px)`;
+        element.style.translate = `${state.currentX}px ${state.currentY}px`;
         state.animating = false;
     }
 }
 
 </script>
-
-<?php if ($isCV): ?>
-<style>
-    .cv-margin-top {
-        margin-top: 40px !important;
-    }
-    @media (max-width: 640px) {
-        .cv-margin-top {
-            margin-top: 80px !important;
-        }
-    }
-</style>
-<?php endif; ?>
 
 <!-- Script Liquid Glass Component -->
 <script src="assets/js/liquid-glass.js"></script>
