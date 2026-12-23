@@ -1,7 +1,7 @@
 <?php
 // Section Technologies & Outils extraite de home.php
 ?>
-<section id="competences" class="flex flex-col items-center justify-center py-8 antialiased md:py-16 section">
+<section id="competences" class="px-4 flex flex-col items-center justify-center py-8 antialiased md:py-16 section">
   <h1 class="text-center mb-8 text-4xl font-extrabold leading-none tracking-tight text-white md:text-5xl xl:text-6xl">
     Ma Toolbox
   </h1>
@@ -133,9 +133,7 @@
       object-fit: contain;
     }
 
-    /* Cursor draggable */
     .draggable-bubble {
-      cursor: grab;
       user-select: none;
       will-change: transform;
     }
@@ -144,17 +142,50 @@
       cursor: grabbing;
     }
 
-    /* Désactiver l'animation float quand la souris interagit */
-    .draggable-bubble.mouse-active {
-      animation: none !important;
+    /* Piloté par bulles.js : position et zoom viennent du script */
+    .anime .skill-bubble-wrapper {
+      top: 0;
+      left: 0;
+      transition: none;
+      will-change: transform;
+    }
+
+    .anime .skill-bubble-wrapper:hover {
+      z-index: 10;
+    }
+
+    .anime .skill-bubble.skill-bubble {
+      animation: none;
+      transition: none;
+    }
+
+    /* Le verre est dessiné par le canvas : la bulle HTML devient transparente */
+    .bulles-verre {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .fusion .skill-bubble.skill-bubble {
+      background: none;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .fusion .skill-bubble::before,
+    .fusion .skill-bubble::after {
+      display: none;
     }
 
     /* Affichage mobile - garder les textes visibles */
     @media (max-width: 768px) {
       .tech-label {
         display: block !important;
-        font-size: 0.7rem;
-        margin-top: 4px;
+        font-size: 0.6rem;
+        margin-top: 2px;
       }
 
       .tech-tooltip {
@@ -168,216 +199,14 @@
     }
   </style>
 
-  <!-- Script pour drag & drop et suivi souris -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const wrappers = document.querySelectorAll('.skill-bubble-wrapper');
-      const container = document.querySelector('.skill-container');
-      
-      if (!container || !wrappers.length) return;
-      if (window.innerWidth <= 768) return; // Mobile
-
-      let isDragging = false;
-      let currentBubble = null;
-      let offsetX = 0;
-      let offsetY = 0;
-      let hasMoved = false;
-      let startX = 0;
-      let startY = 0;
-
-      // ============ DRAG & DROP ============
-      wrappers.forEach(wrapper => {
-        const bubble = wrapper.querySelector('.skill-bubble');
-        if (!bubble) return;
-        
-        bubble.addEventListener('mousedown', function(e) {
-          isDragging = true;
-          currentBubble = wrapper;
-          hasMoved = false;
-          startX = e.clientX;
-          startY = e.clientY;
-          
-          const containerRect = container.getBoundingClientRect();
-          const wrapperRect = wrapper.getBoundingClientRect();
-          
-          // Calculer l'offset relatif au wrapper
-          offsetX = e.clientX - wrapperRect.left;
-          offsetY = e.clientY - wrapperRect.top;
-          
-          bubble.classList.add('mouse-active');
-          wrapper.style.zIndex = '1000';
-          e.preventDefault();
-        });
-        
-        // Empêcher le clic si on a drag - en mode capture pour intercepter avant propagation
-        bubble.addEventListener('click', function(e) {
-          if (hasMoved) {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            return false;
-          }
-        }, true);
-      });
-
-      document.addEventListener('mousemove', function(e) {
-        if (isDragging && currentBubble) {
-          // Détecter si on a bougé de plus de 3px (seuil pour éviter les micro-mouvements)
-          const distX = Math.abs(e.clientX - startX);
-          const distY = Math.abs(e.clientY - startY);
-          if (distX > 3 || distY > 3) {
-            hasMoved = true;
-          }
-          
-          const containerRect = container.getBoundingClientRect();
-          
-          // Position de la souris relative au conteneur
-          let x = e.clientX - containerRect.left - offsetX;
-          let y = e.clientY - containerRect.top - offsetY;
-          
-          const wrapperSize = currentBubble.offsetWidth;
-          const margin = 2;
-          
-          // Contraindre la position
-          x = Math.max(margin, Math.min(x, containerRect.width - wrapperSize - margin));
-          y = Math.max(margin, Math.min(y, containerRect.height - wrapperSize - margin));
-          
-          // Appliquer directement en pixels pour le drag
-          currentBubble.style.left = x + 'px';
-          currentBubble.style.top = y + 'px';
-          
-          // Mettre à jour les variables CSS pour cohérence
-          currentBubble.style.setProperty('--x', (x / containerRect.width * 100) + '%');
-          currentBubble.style.setProperty('--y', (y / containerRect.height * 100) + '%');
-        }
-      });
-
-      document.addEventListener('mouseup', function() {
-        isDragging = false;
-        if (currentBubble) {
-          const bubble = currentBubble.querySelector('.skill-bubble');
-          currentBubble.style.zIndex = '';
-          if (bubble) bubble.classList.remove('mouse-active');
-          
-          // Réinitialiser hasMoved après un délai court
-          setTimeout(() => {
-            hasMoved = false;
-          }, 50);
-        }
-        currentBubble = null;
-      });
-
-      // ============ SUIVI SOURIS ============
-      let mouseX = 0;
-      let mouseY = 0;
-      let isInside = false;
-
-      container.addEventListener('mouseenter', () => isInside = true);
-      container.addEventListener('mouseleave', () => {
-        isInside = false;
-        wrappers.forEach(wrapper => {
-          const bubble = wrapper.querySelector('.skill-bubble');
-          if (bubble) {
-            bubble.classList.remove('mouse-active');
-            bubble.style.transform = '';
-          }
-        });
-      });
-
-      container.addEventListener('mousemove', function(e) {
-        if (isDragging) return;
-        const rect = container.getBoundingClientRect();
-        mouseX = e.clientX - rect.left;
-        mouseY = e.clientY - rect.top;
-      });
-
-      // Replacer les bulles dans le cadre
-      function constrainWrapper(wrapper) {
-        const containerRect = container.getBoundingClientRect();
-        const x = parseFloat(wrapper.style.getPropertyValue('--x')) || 50;
-        const y = parseFloat(wrapper.style.getPropertyValue('--y')) || 50;
-        const wrapperSize = wrapper.offsetWidth;
-        const margin = 20; // Augmenté pour laisser de la place à l'animation
-        
-        let xPx = (x / 100) * containerRect.width;
-        let yPx = (y / 100) * containerRect.height;
-        
-        xPx = Math.max(margin, Math.min(xPx, containerRect.width - wrapperSize - margin));
-        yPx = Math.max(margin, Math.min(yPx, containerRect.height - wrapperSize - margin));
-        
-        wrapper.style.setProperty('--x', (xPx / containerRect.width * 100) + '%');
-        wrapper.style.setProperty('--y', (yPx / containerRect.height * 100) + '%');
-      }
-
-      // Animation
-      function animate() {
-        requestAnimationFrame(animate);
-        
-        if (!isInside || isDragging) return;
-        
-        const rect = container.getBoundingClientRect();
-        
-        wrappers.forEach(wrapper => {
-          const bubble = wrapper.querySelector('.skill-bubble');
-          if (!bubble) return;
-          
-          const wrapperRect = wrapper.getBoundingClientRect();
-          const wrapperSize = wrapper.offsetWidth;
-          const centerX = wrapperRect.left + wrapperSize / 2 - rect.left;
-          const centerY = wrapperRect.top + wrapperSize / 2 - rect.top;
-          
-          const dx = mouseX - centerX;
-          const dy = mouseY - centerY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          
-          const maxRadius = 160; // Zone d'influence
-          const minRadius = wrapperSize / 2 + 5; // Deadzone réduite
-          const smoothZone = 20; // Zone de transition douce
-          
-          // Si dans la zone d'influence
-          if (dist < maxRadius && dist > minRadius) {
-            if (!wrapper.hasAttribute('data-constrained')) {
-              constrainWrapper(wrapper);
-              wrapper.setAttribute('data-constrained', 'true');
-            }
-            
-            bubble.classList.add('mouse-active');
-            
-            const effectiveRange = maxRadius - minRadius;
-            const effectiveDist = dist - minRadius;
-            let normalizedForce = (effectiveRange - effectiveDist) / effectiveRange;
-            
-            // Appliquer un smoothing près de la deadzone
-            if (effectiveDist < smoothZone) {
-              const smoothFactor = effectiveDist / smoothZone;
-              normalizedForce *= smoothFactor; // Réduction progressive de la force
-            }
-            
-            const force = Math.pow(normalizedForce, 2);
-            
-            const moveX = (dx / dist) * force * 25;
-            const moveY = (dy / dist) * force * 25;
-            const scale = 1 + force * 0.12;
-            
-            bubble.style.transition = 'transform 0.15s ease-out';
-            bubble.style.transform = `translate(${moveX}px, ${moveY}px) scale(${scale})`;
-          } else {
-            bubble.classList.remove('mouse-active');
-            bubble.style.transition = 'transform 0.4s ease-out';
-            bubble.style.transform = '';
-          }
-        });
-      }
-      
-      animate();
-    });
-  </script>
+  <!-- Mouvement, fusion et glisser-déposer des bulles -->
+  <script src="assets/js/bulles.js" defer></script>
 
   <!-- Tableau détaillé des technologies -->
   <div class="w-auto">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Section Langages de programmation -->
-      <div class="bg-gradient-to-r from-stone-700/30 to-stone-700/30 rounded-lg p-6 md:p-8 border border-stone-700">
+      <div class="glass-card p-6 md:p-8">
         <h3 class="text-xl font-bold text-orange-500 mb-4 flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -408,7 +237,7 @@
       </div>
 
       <!-- Section Outils -->
-      <div class="bg-gradient-to-r from-stone-700/30 to-stone-700/30 rounded-lg p-6 md:p-8 border border-stone-700">
+      <div class="glass-card p-6 md:p-8">
         <h3 class="text-xl font-bold text-orange-500 mb-4 flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />

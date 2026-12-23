@@ -20,12 +20,12 @@ function generateTechBubble($file, $fileName, $size, $x, $y, $delay, $isClickabl
     echo '<div class="skill-bubble-wrapper" style="--size: ' . $size . 'px; --x: ' . $x . '%; --y: ' . $y . '%;">';
     
     if ($isClickable) {
-        echo '<a href="index.php?page=projets&techno=' . $fileName . '" target="_blank" class="skill-bubble clickable liquid-glass draggable-bubble" style="--delay: ' . $delay . 's;" data-tech-name="' . ucfirst($fileName) . '">';
+        echo '<a href="index.php?page=projets&techno=' . $fileName . '" target="_blank" class="skill-bubble clickable liquid-glass draggable-bubble" style="--delay: ' . $delay . 's;" data-glass="leger" data-tech-name="' . ucfirst($fileName) . '">';
         echo '<img src="assets/icons/technos/' . $file . '" alt="' . $fileName . '" class="skill-icon">';
         echo '<span class="tech-label hidden md:hidden">' . ucfirst($fileName) . '</span>';
         echo '</a>';
     } else {
-        echo '<div class="skill-bubble liquid-glass draggable-bubble" style="--delay: ' . $delay . 's;" data-tech-name="' . ucfirst($fileName) . '">';
+        echo '<div class="skill-bubble liquid-glass draggable-bubble" style="--delay: ' . $delay . 's;" data-glass="leger" data-tech-name="' . ucfirst($fileName) . '">';
         echo '<img src="' . $iconPath . $file . '" alt="' . $fileName . '" class="skill-icon">';
         echo '<span class="tech-label hidden md:hidden">' . ucfirst($fileName) . '</span>';
         echo '</div>';
