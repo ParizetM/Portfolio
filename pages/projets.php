@@ -21,16 +21,17 @@ $fileNames = array_map(function ($file) {
         </p>
     </div>
 
-    <div id="filters-container" class="mb-8 transition-all duration-300">
-        <div class="flex items-center justify-center">
-            <div id="filters-header" class="flex items-center justify-center mb-4 cursor-pointer  w-fit rounded-full px-6 py-3">
-                <h2 class="text-xl font-bold text-white text-center whitespace-nowrap">Filtrer par technologie</h2>
-                <svg id="chevron-icon" class="ml-2 w-6 h-6 text-white transform transition-transform duration-300 hidden" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-            </div>
-        </div>
-        <div id="filters-content" class="flex flex-wrap p-4 gap-x-1 gap-y-2 justify-center w-full max-w-4xl mx-auto glass-card transition-all duration-300" data-goutte data-glisser="pastille">
+    <div id="filters-container" class="mb-8 w-full">
+        <h2 class="text-xl font-bold text-white text-center py-3 mb-4">Filtrer par technologie</h2>
+        <!-- Visible une fois les filtres dépassés (projets.js) : ouvre le panneau par-dessus la page -->
+        <button type="button" class="barre-filtres liquid-glass" aria-expanded="false" aria-controls="filters-content">
+            Filtres
+            <span class="barre-filtres-actif"><?= in_array($_GET['techno'] ?? null, $fileNames, true) ? $_GET['techno'] : 'Tous' ?></span>
+            <svg class="barre-filtres-chevron" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+        <div id="filters-content" class="flex flex-wrap p-4 gap-x-1 gap-y-2 justify-center w-full max-w-4xl mx-auto glass-card" data-goutte data-glisser="pastille">
             <a href="index.php?page=projets" class="puce liquid-btn flex items-center" <?= !isset($_GET['techno']) ? 'aria-current="true"' : '' ?>>
                 Tous
             </a>

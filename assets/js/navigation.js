@@ -152,8 +152,12 @@
 
     if (surPlace) {
       copierLienActif(nouveau, "#filters-content a");
-      // Trop bas dans l'ancienne liste : on remonte au niveau des filtres
-      const haut = filtres.previousElementSibling.getBoundingClientRect().bottom + scrollY - 90;
+      // Trop bas dans l'ancienne liste : on remonte aux filtres, ou au premier projet
+      // si le choix vient de la barre flottante
+      const flottant = filtres.classList.contains("filtres-ouverts");
+      const haut = scrollY + (flottant
+        ? filtres.getBoundingClientRect().bottom - filtres.querySelector(".barre-filtres").offsetTop - 36
+        : filtres.previousElementSibling.getBoundingClientRect().bottom - 90);
       if (y !== undefined || scrollY > haut) defiler(url, y ?? haut, y === undefined);
     } else {
       document.title = page.title;

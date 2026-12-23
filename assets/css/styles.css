@@ -328,6 +328,91 @@ body {
     color: white;
 }
 
+/* Barre flottante des filtres (projets.js) : sous la nav, ou entre ses deux moitiés sur grand écran */
+#filters-container {
+    --haut-barre: 96px;
+    --haut-panneau: 150px;
+    transition: none;
+}
+
+.barre-filtres {
+    position: fixed;
+    top: var(--haut-barre);
+    left: 50%;
+    z-index: 41;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding: 0 1rem 0 1.25rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -12px);
+    transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+}
+
+/* Plus dense que la nav : elle passe au-dessus des textes des cartes */
+.barre-filtres.liquid-glass {
+    background: rgba(40, 40, 40, 0.8);
+}
+
+.filtres-depasses .barre-filtres {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.barre-filtres-actif {
+    color: #FFB822;
+}
+
+.barre-filtres-chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.barre-filtres[aria-expanded="true"] .barre-filtres-chevron {
+    transform: rotate(180deg);
+}
+
+#filters-content {
+    transition: none;
+}
+
+.filtres-ouverts #filters-content {
+    position: fixed;
+    top: var(--haut-panneau);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    width: calc(100% - 1.5rem);
+    max-height: calc(100dvh - var(--haut-panneau) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(40, 40, 40, 0.8);
+    backdrop-filter: blur(20px);
+}
+
+@media (max-width: 480px) {
+    #filters-container {
+        --haut-barre: 84px;
+        --haut-panneau: 138px;
+    }
+}
+
+@media (min-width: 1280px) {
+    #filters-container {
+        --haut-barre: 34px;
+        --haut-panneau: 104px;
+    }
+}
+
 /* Champ de formulaire : creusé dans le verre */
 .champ-verre {
     display: block;
@@ -693,6 +778,8 @@ body {
 }
 
 .leger .floating-nav,
+.leger .barre-filtres,
+.leger #filters-content,
 .leger .liquid-glass-surface,
 .leger .glass-card {
     background: rgba(48, 48, 48, 0.96);

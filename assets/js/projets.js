@@ -1,140 +1,83 @@
-        if (document.getElementById('filters-container')) {
-            const filtersContainer = document.getElementById('filters-container');
-            const filtersHeader = document.getElementById('filters-header');
-            const filtersContent = document.getElementById('filters-content');
-            const chevronIcon = document.getElementById('chevron-icon');
+/**
+ * Filtres de la page Projets.
+ *
+ * Les filtres gardent toujours leur place dans la page. Une fois dépassés, une barre flottante
+ * apparaît ; elle ouvre le même panneau en surimpression. Rien ne change de hauteur au
+ * défilement : la page ne peut pas sauter.
+ *
+ * Classes posées sur #filters-container : filtres-depasses (barre visible), filtres-ouverts (panneau).
+ */
+(() => {
+  "use strict";
+  const bloc = document.getElementById("filters-container");
+  if (!bloc) return;
 
-            let isSticky = false;
-            let isCollapsed = false;
-            let originalPosition = null;
+  const FERMETURE = 60; // défilement, en px, qui referme le panneau
+  const barre = bloc.querySelector(".barre-filtres");
+  const panneau = document.getElementById("filters-content");
+  const nomActif = barre.querySelector(".barre-filtres-actif");
+  const calme = matchMedia("(prefers-reduced-motion: reduce)");
+  const signal = window.vieDePage?.signal;
 
-            // Fonction pour calculer la position originale
-            function getOriginalPosition() {
-                if (!originalPosition) {
-                    const rect = filtersContainer.getBoundingClientRect();
-                    originalPosition = window.pageYOffset + rect.top + rect.height;
-                }
-                return originalPosition;
-            }
+  let ouvert = false, departY = 0, largeur = innerWidth, animation = null;
 
-            // Fonction pour activer le mode sticky
-            function activateStickyMode() {
-                if (!isSticky) {
-                    isSticky = true;
-                    filtersContainer.style.position = 'fixed';
-                    filtersContainer.style.top = '95px';
-                    filtersContainer.style.left = '50%';
-                    filtersContainer.style.transform = 'translateX(-50%)';
-                    filtersContainer.style.zIndex = '1000';
-                    filtersContainer.style.width = 'auto';
-                    filtersContainer.style.maxWidth = '90vw';
-                    // Afficher le chevron et permettre le collapse
-                    chevronIcon.classList.remove('hidden');
-                    filtersHeader.style.cursor = 'pointer';
+  const animer = (sens) => {
+    animation?.cancel();
+    animation = panneau.animate(
+      { opacity: [0, 1], transform: ["translateY(-10px) scale(0.98)", "none"] },
+      { duration: calme.matches ? 0 : 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)", direction: sens, fill: "backwards" });
+    return animation;
+  };
 
-                    // Collapse automatiquement quand sticky
-                    collapseFilters();
-                    // Appliquer l'effet liquid glass
-                    window.liquidGlassManager?.applyEffect(filtersHeader);
+  function ranger() {
+    bloc.classList.remove("filtres-ouverts");
+    bloc.style.height = "";
+  }
 
+  function ouvrir() {
+    if (ouvert) return;
+    ouvert = true;
+    departY = scrollY;
+    if (!bloc.classList.contains("filtres-ouverts")) bloc.style.height = bloc.offsetHeight + "px"; // garde sa place
+    bloc.classList.add("filtres-ouverts");
+    barre.setAttribute("aria-expanded", "true");
+    animer("normal");
+  }
 
-                }
-            }
+  function fermer() {
+    if (!ouvert) return;
+    ouvert = false;
+    barre.setAttribute("aria-expanded", "false");
+    animer("reverse").onfinish = ranger;
+  }
 
-            // Fonction pour désactiver le mode sticky
-            function deactivateStickyMode() {
-                if (isSticky) {
-                    isSticky = false;
-                    filtersContainer.style.position = 'static';
-                    filtersContainer.style.top = 'auto';
-                    filtersContainer.style.left = 'auto';
-                    filtersContainer.style.transform = 'none';
-                    filtersContainer.style.zIndex = 'auto';
-                    filtersContainer.style.width = 'auto';
-                    filtersContainer.style.maxWidth = 'none';
+  function suivre() {
+    const bas = Math.max(barre.offsetTop + barre.offsetHeight, 92); // bas de la barre ou de la nav
+    const depasse = bloc.getBoundingClientRect().bottom < bas;
+    bloc.classList.toggle("filtres-depasses", depasse);
+    if (!depasse || Math.abs(scrollY - departY) > FERMETURE) fermer();
+  }
 
-                    // Cacher le chevron et déployer les filtres
-                    chevronIcon.classList.add('hidden');
-                    expandFilters();
-                    // Retirer l'effet liquid glass
-                    window.liquidGlassManager?.removeEffect(filtersHeader);
-                    window.liquidGlassManager?.removeEffect(filtersContent);
-                }
-            }
-
-            // Fonction pour collapser les filtres
-            function collapseFilters() {
-                if (!isCollapsed) {
-                    isCollapsed = true;
-                    filtersContent.style.maxHeight = '0';
-                    filtersContent.style.overflow = 'hidden';
-                    filtersContent.style.opacity = '0';
-                    chevronIcon.style.transform = 'rotate(-90deg)';
-                }
-            }
-
-            // Fonction pour déployer les filtres
-            function expandFilters() {
-                if (isCollapsed) {
-                    isCollapsed = false;
-                    filtersContent.style.maxHeight = 'none';
-                    filtersContent.style.overflow = 'visible';
-                    filtersContent.style.opacity = '1';
-                    chevronIcon.style.transform = 'rotate(0deg)';
-                    if (window.liquidGlassManager) {
-                        setTimeout(() => {
-
-                            // Appliquer l'effet liquid glass
-                            window.liquidGlassManager.removeEffect(filtersContent);
-                            window.liquidGlassManager.applyEffect(filtersContent);
-                        }, 200);
-                    }
-
-                }
-            }
-
-            // Toggle collapse/expand au clic sur le header
-            filtersHeader.addEventListener('click', () => {
-                if (isSticky) {
-                    if (isCollapsed) {
-                        expandFilters();
-                    } else {
-                        collapseFilters();
-                    }
-                }
-            });
-
-            // Observer le scroll
-            let ticking = false;
-
-            function handleScroll() {
-                if (!ticking) {
-                    requestAnimationFrame(() => {
-                        const scrollTop = window.pageYOffset;
-                        const originalPos = getOriginalPosition();
-                        const containerHeight = filtersContainer.offsetHeight;
-
-                        // Activer sticky si on a dépassé la position originale + hauteur du container
-                        if (scrollTop > originalPos + containerHeight) {
-                            activateStickyMode();
-                        } else if (scrollTop < originalPos + containerHeight) {
-                            deactivateStickyMode();
-                        }
-
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }
-
-            // Écouter le scroll
-            window.addEventListener('scroll', handleScroll, { signal: window.vieDePage?.signal });
-
-            // Recalculer la position lors du redimensionnement
-            window.addEventListener('resize', () => {
-                originalPosition = null;
-                if (isSticky) {
-                    deactivateStickyMode();
-                }
-            }, { signal: window.vieDePage?.signal });
-        }
+  barre.addEventListener("click", () => (ouvert ? fermer() : ouvrir()));
+  addEventListener("scroll", suivre, { passive: true, signal });
+  addEventListener("resize", () => {
+    // Sur mobile, la barre d'adresse change la hauteur à chaque défilement : seule la largeur compte
+    if (innerWidth !== largeur) {
+      largeur = innerWidth;
+      if (ouvert) { fermer(); animation.finish(); }
+    }
+    suivre();
+  }, { signal });
+  document.addEventListener("pointerdown", (e) => { if (!bloc.contains(e.target)) fermer(); }, { signal });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !ouvert) return;
+    fermer();
+    barre.focus();
+  }, { signal });
+  document.addEventListener("contenu:change", () => {
+    nomActif.textContent = panneau.querySelector("[aria-current]")?.textContent.trim() ?? "";
+    fermer();
+    suivre();
+  }, { signal });
+  suivre();
+})();
