@@ -207,17 +207,17 @@
   <script src="assets/js/bulles.js" defer></script>
 
   <!-- Tableau détaillé des technologies -->
-  <div class="w-auto">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="w-full max-w-6xl">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
       <!-- Section Langages de programmation -->
-      <div class="glass-card p-6 md:p-8">
+      <div class="glass-card p-6">
         <h3 class="text-xl font-bold text-orange-500 mb-4 flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
           Langages
         </h3>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+        <div class="liste-technos">
           <?php
           // Affichage des technologies cliquables
           foreach ($clickableFiles as $file) {
@@ -241,7 +241,7 @@
       </div>
 
       <!-- Section Outils -->
-      <div class="glass-card p-6 md:p-8">
+      <div class="glass-card p-6">
         <h3 class="text-xl font-bold text-orange-500 mb-4 flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -249,13 +249,13 @@
           </svg>
           Outils
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+        <div class="liste-technos">
           <?php
           // Affichage des outils
           foreach ($nonClickableFiles2 as $file) {
             $fileName = pathinfo($file, PATHINFO_FILENAME);
             echo "<div class='flex items-center gap-2 mb-2 transition duration-300 hover:transform hover:translate-x-1'>";
-            echo "<img src='assets/icons/techno-autre/outil/$file' alt='$fileName' class='w-5 h-5 ml-4'>";
+            echo "<img src='assets/icons/techno-autre/outil/$file' alt='$fileName' class='w-5 h-5'>";
             echo "<span class='text-gray-300'>$fileName</span>";
             echo "</div>";
           }
