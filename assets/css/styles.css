@@ -507,11 +507,31 @@ body {
         transform: translateX(-50%);
     }
 
+    /* Même marge de 6 px tout autour de la pastille ; tient dès 360 px de large */
     .nav-left {
         top: 15px;
-        padding: 8px 0;
+        width: max-content;
+        padding: 6px;
     }
 
+    .nav-left .nav-content {
+        gap: 2px;
+    }
+
+    .nav-left .nav-content > a {
+        flex-shrink: 0;
+        padding-inline: 10px;
+    }
+
+    .nav-left .glass-btn {
+        padding-block: 13px;
+    }
+}
+
+@media (max-width: 359px) {
+    .nav-left a > span {
+        font-size: 0.875rem;
+    }
 }
 
 /* ---------- Carte en verre (projets, parcours) : même bord que la nav, sans réfraction ---------- */
