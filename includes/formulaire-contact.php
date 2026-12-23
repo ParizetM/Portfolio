@@ -6,12 +6,12 @@ $valeur = fn($nom) => htmlspecialchars($retour['saisie'][$nom] ?? '');
 $erreur = fn($nom) => htmlspecialchars($retour['erreurs'][$nom] ?? '');
 // Motif => idée affichée dans le champ message
 $motifs = [
-    'Alternance' => 'Votre entreprise, le poste, les dates…',
-    'Projet' => 'Votre idée, vos délais, vos envies…',
-    'Question' => 'Je vous écoute !',
-    'Juste un bonjour' => 'Ça fait toujours plaisir 👋',
+    'Recrutement' => 'Votre entreprise, le poste, les dates…',
+    'Projet web' => 'Votre idée, vos délais, vos envies…',
+    'Collaboration' => 'Ce que vous préparez, et comment je peux aider…',
+    'Autre' => 'Je vous écoute !', // ouvre le champ sujet_libre
 ];
-$motifActif = isset($motifs[$retour['saisie']['sujet'] ?? '']) ? $retour['saisie']['sujet'] : 'Alternance';
+$motifActif = isset($motifs[$retour['saisie']['sujet'] ?? '']) ? $retour['saisie']['sujet'] : 'Recrutement';
 ?>
 <div class="contact glass-card w-full max-w-2xl mx-auto mt-8 p-5 md:p-8 text-gray-300<?= $retour['ok'] ? ' contact-envoye' : '' ?>">
     <form id="form-contact" action="send_contact.php" method="post" <?= $retour['ok'] ? 'inert' : '' ?>>
@@ -26,6 +26,13 @@ $motifActif = isset($motifs[$retour['saisie']['sujet'] ?? '']) ? $retour['saisie
                 <?php endforeach; ?>
             </div>
         </fieldset>
+        <div class="contact-autre">
+            <div class="champ">
+                <input type="text" id="sujet_libre" name="sujet_libre" value="<?= $valeur('sujet_libre') ?>" class="champ-verre" placeholder="En quelques mots" maxlength="100" aria-describedby="erreur-sujet_libre">
+                <label for="sujet_libre">Votre sujet</label>
+                <p class="champ-erreur" id="erreur-sujet_libre"><?= $erreur('sujet_libre') ?></p>
+            </div>
+        </div>
         <div class="grid sm:grid-cols-2 gap-x-4">
             <div class="champ">
                 <input type="text" id="name" name="name" value="<?= $valeur('name') ?>" class="champ-verre" placeholder="Camille Martin" autocomplete="name" maxlength="100" required aria-describedby="erreur-name">

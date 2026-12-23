@@ -9,7 +9,7 @@ require 'includes/envoi-mail.php';
 
 $champ = fn(string $nom) => is_string($_POST[$nom] ?? null) ? trim($_POST[$nom]) : '';
 $saisie = [];
-foreach (['name' => 100, 'email' => 254, 'sujet' => 100, 'message' => 5000] as $nom => $max) {
+foreach (['name' => 100, 'email' => 254, 'sujet' => 100, 'sujet_libre' => 100, 'message' => 5000] as $nom => $max) {
     $saisie[$nom] = mb_substr($champ($nom), 0, $max);
 }
 
@@ -23,14 +23,18 @@ if (!filter_var($saisie['email'], FILTER_VALIDATE_EMAIL)) {
 if ($saisie['message'] === '') {
     $erreurs['message'] = 'Votre message est vide.';
 }
-if ($saisie['sujet'] === '') {
-    $saisie['sujet'] = 'Contact';
+$sujet = $saisie['sujet'] ?: 'Contact';
+if ($sujet === 'Autre') {
+    $sujet = $saisie['sujet_libre'];
+    if ($sujet === '') {
+        $erreurs['sujet_libre'] = 'Précisez votre sujet.';
+    }
 }
 
 // Champ invisible pour les humains : rempli, c'est un robot, à qui on ne dit rien
 if (!$erreurs && $champ('site') === '') {
     try {
-        envoyer_mail($saisie['name'], $saisie['email'], $saisie['sujet'], $saisie['message']);
+        envoyer_mail($saisie['name'], $saisie['email'], $sujet, $saisie['message']);
     } catch (RuntimeException $e) {
         error_log('Formulaire de contact : ' . $e->getMessage());
         $erreurs['envoi'] = str_contains($e->getMessage(), 'config-mail.php')

@@ -494,6 +494,30 @@ body {
     pointer-events: none;
 }
 
+/* Champ du sujet libre : se déplie quand « Autre » est choisi, même sans JavaScript.
+   Les 4 px de marge interne laissent voir le contour du champ */
+.contact-autre {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-inline: -4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.contact-autre > .champ {
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 4px;
+}
+
+
+.contact form:has([value="Autre"]:checked) .contact-autre {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+}
+
 /* Le libellé sert d'indication, puis monte au-dessus du texte */
 .champ {
     position: relative;
@@ -547,6 +571,18 @@ body {
     opacity: 0;
     transform: scale(0.3);
     transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contact-autre .champ-verre {
+    margin-top: 4px;
+}
+
+.contact-autre label {
+    margin: 4px 0 0 4px;
+}
+
+.contact-autre .champ::after {
+    margin: 4px 4px 0 0;
 }
 
 .champ-bon::after {

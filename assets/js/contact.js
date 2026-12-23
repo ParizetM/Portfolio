@@ -12,12 +12,15 @@
   const bouton = form.querySelector(".contact-envoyer");
   const texte = form.querySelector(".contact-texte");
   const message = form.elements.message;
-  const champs = [form.elements.name, form.elements.email, message];
+  const libre = form.elements.sujet_libre;
+  const tous = [form.elements.name, form.elements.email, message, libre];
+  // Le sujet libre ne compte que si « Autre » est choisi
+  const champs = () => (form.elements.sujet.value === "Autre" ? [libre, ...tous.slice(0, 3)] : tous.slice(0, 3));
   const BROUILLON = "contact-brouillon";
   form.noValidate = true; // nos messages remplacent les bulles du navigateur
 
   const erreurDe = (el) => {
-    if (!el.value.trim()) return { name: "Il me faut votre nom.", email: "Il me faut votre e-mail pour vous répondre.", message: "Votre message est vide." }[el.name];
+    if (!el.value.trim()) return { name: "Il me faut votre nom.", email: "Il me faut votre e-mail pour vous répondre.", message: "Votre message est vide.", sujet_libre: "Précisez votre sujet." }[el.name];
     return el.validity.valid ? "" : "Cette adresse e-mail ne semble pas valide.";
   };
   function montrer(el, erreur) {
@@ -29,7 +32,7 @@
   }
 
   // Une erreur n'apparaît qu'en quittant le champ, mais disparaît dès qu'elle est corrigée
-  champs.forEach((el) => {
+  tous.forEach((el) => {
     el.addEventListener("blur", () => { if (el.value.trim()) montrer(el, erreurDe(el)); });
     el.addEventListener("input", () => {
       const faux = el.closest(".champ").classList.contains("champ-faux");
@@ -47,19 +50,23 @@
   message.addEventListener("input", ajuster);
 
   const suivreMotif = () => { message.placeholder = form.querySelector("[name=sujet]:checked").dataset.idee; };
-  form.addEventListener("change", (e) => { if (e.target.name === "sujet") { suivreMotif(); garder(); } });
+  form.addEventListener("change", (e) => { 
+    if (e.target.name !== "sujet") return;
+    suivreMotif();
+    garder();
+  });
 
   // Brouillon : changer de page ne fait pas perdre le message
   function garder() {
     try {
-      sessionStorage.setItem(BROUILLON, JSON.stringify([form.elements.sujet.value, ...champs.map((el) => el.value)]));
+      sessionStorage.setItem(BROUILLON, JSON.stringify([form.elements.sujet.value, ...tous.map((el) => el.value)]));
     } catch { /* stockage indisponible : tant pis */ }
   }
   const oublier = () => { try { sessionStorage.removeItem(BROUILLON); } catch { /* idem */ } };
   try {
     const [sujet, ...valeurs] = JSON.parse(sessionStorage.getItem(BROUILLON)) ?? [];
     if (sujet) form.elements.sujet.value = sujet;
-    champs.forEach((el, i) => { if (!el.value) el.value = valeurs[i] ?? ""; });
+    tous.forEach((el, i) => { if (!el.value) el.value = valeurs[i] ?? ""; });
   } catch { /* brouillon illisible */ }
   suivreMotif();
   if (message.value) ajuster();
@@ -69,8 +76,8 @@
     e.preventDefault();
     if (enCours) return;
     echec.textContent = "";
-    champs.forEach((el) => montrer(el, erreurDe(el)));
-    const premier = champs.find((el) => erreurDe(el));
+    champs().forEach((el) => montrer(el, erreurDe(el)));
+    const premier = champs().find((el) => erreurDe(el));
     if (premier) { premier.focus(); return; }
 
     enCours = true;
@@ -87,7 +94,7 @@
       const { ok, erreurs } = await reponse.json();
       if (ok) reussir();
       else {
-        champs.forEach((el) => { if (erreurs[el.name]) montrer(el, erreurs[el.name]); });
+        champs().forEach((el) => { if (erreurs[el.name]) montrer(el, erreurs[el.name]); });
         echec.textContent = erreurs.envoi ?? "";
       }
     } catch {
