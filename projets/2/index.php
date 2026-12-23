@@ -19,10 +19,10 @@
     }
 </style>
     <!-- Background circles for visual interest -->
-    <div class="circle top-20 left-10 bg-orange-600/20"></div>
-    <div class="circle top-160 right-0 bg-yellow-400/20"></div>
-    <div class="circle top-340 right-120 bg-yellow-400/20"></div>
-    <div class="circle top-640 right-160 bg-yellow-400/20"></div>
+    <div class="circle top-20 left-10 text-orange-600/20"></div>
+    <div class="circle top-160 right-0 text-yellow-400/20"></div>
+    <div class="circle top-340 right-120 text-yellow-400/20"></div>
+    <div class="circle top-640 right-160 text-yellow-400/20"></div>
 
     <div class="container mx-auto px-4 py-8 max-w-5xl">
         <!-- Navigation back to projects -->

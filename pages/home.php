@@ -1,14 +1,14 @@
 <!-- Cercles décoratifs d'arrière-plan -->
-<div class="circle top-20 left-10 bg-orange-600/20"></div>
-<div class="circle top-160 right-0 bg-yellow-400/20"></div>
-<div class="circle top-160 right-0 bg-yellow-400/20"></div>
-<div class="circle top-340 right-120 bg-yellow-400/20"></div>
-<div class="circle top-510 right-50 bg-orange-600/20"></div>
-<div class="circle top-640 right-160 bg-yellow-400/20"></div>
-<div class="circle top-780 right-100 bg-orange-600/20"></div>
-<div class="circle top-880 right-160 bg-orange-600/20"></div>
-<div class="circle top-1085 right-270 bg-orange-600/20"></div>
-<div class="circle top-1020 right-50 bg-orange-600/20"></div>
+<div class="circle top-20 left-10 text-orange-600/20"></div>
+<div class="circle top-160 right-0 text-yellow-400/20"></div>
+<div class="circle top-160 right-0 text-yellow-400/20"></div>
+<div class="circle top-340 right-120 text-yellow-400/20"></div>
+<div class="circle top-510 right-50 text-orange-600/20"></div>
+<div class="circle top-640 right-160 text-yellow-400/20"></div>
+<div class="circle top-780 right-100 text-orange-600/20"></div>
+<div class="circle top-880 right-160 text-orange-600/20"></div>
+<div class="circle top-1085 right-270 text-orange-600/20"></div>
+<div class="circle top-1020 right-50 text-orange-600/20"></div>
 <script src="assets/js/scripts.js"></script>
 
 

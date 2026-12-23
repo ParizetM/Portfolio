@@ -1,7 +1,7 @@
 <div>
     <!-- Cercles décoratifs inspirés de home.php -->
-    <div class="circle top-20 left-10 bg-orange-600/20"></div>
-    <div class="circle top-160 right-0 bg-yellow-400/20"></div>
+    <div class="circle top-20 left-10 text-orange-600/20"></div>
+    <div class="circle top-160 right-0 text-yellow-400/20"></div>
 
     <section class="flex flex-col items-center justify-center py-24 antialiased section">
         <div class="text-center p-6 max-w-3xl">

@@ -54,13 +54,28 @@ body {
 }
 
 
+/* Halo : dégradé qui imite un rond flouté, coloré par la classe text-*. Pas de filter: blur(),
+   que Safari iOS coupe en rectangles quand la page bouge. border-image déborde de 210 px
+   sans agrandir la page. */
 .circle {
     position: absolute;
-    border-radius: 50%;
-    filter: blur(70px);
     z-index: -1;
     width: 300px;
     height: 300px;
+    pointer-events: none;
+    border-image: radial-gradient(circle,
+            color-mix(in srgb, currentColor 90%, transparent) 0px,
+            color-mix(in srgb, currentColor 88%, transparent) 30px,
+            color-mix(in srgb, currentColor 81%, transparent) 60px,
+            color-mix(in srgb, currentColor 70%, transparent) 90px,
+            color-mix(in srgb, currentColor 56%, transparent) 120px,
+            color-mix(in srgb, currentColor 40%, transparent) 150px,
+            color-mix(in srgb, currentColor 26%, transparent) 180px,
+            color-mix(in srgb, currentColor 14.5%, transparent) 210px,
+            color-mix(in srgb, currentColor 7%, transparent) 240px,
+            color-mix(in srgb, currentColor 3%, transparent) 270px,
+            color-mix(in srgb, currentColor 1%, transparent) 300px,
+            transparent 360px) 0 fill / 0 / 210px;
 }
 
 .border-dashed {
