@@ -211,6 +211,12 @@
       ouverture = 0;
       repos();
     }, { signal });
+    // Le lien actif change au défilement (section Contact) : la pastille suit, sauf si la souris est dessus
+    const suivi = new MutationObserver(() => {
+      if (!(matchMedia("(hover: hover)").matches && zone.matches(":hover"))) repos();
+    });
+    suivi.observe(zone, { subtree: true, attributeFilter: ["aria-current"] });
+    signal.addEventListener("abort", () => suivi.disconnect());
     repos();
 
     /* ---------- Attraper la pastille ---------- */

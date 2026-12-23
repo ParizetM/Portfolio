@@ -103,14 +103,44 @@
     else scrollTo({ top: 0, behavior });
   }
 
-  const annoncer = () => document.dispatchEvent(new CustomEvent("contenu:change"));
+  // Contact est une section de l'accueil : tant qu'on y est, c'est ce lien qui est actif dans la nav
+  function marquerContact() {
+    const section = document.getElementById("contact");
+    if (!section) return;
+    const enBas = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const dedans = enBas || section.getBoundingClientRect().top < innerHeight * 0.4;
+    const marquer = (href, valeur) => document.querySelectorAll(`.floating-nav a[href="${href}"]`).forEach((a) => {
+      if (!valeur) a.removeAttribute("aria-current");
+      else if (a.getAttribute("aria-current") !== valeur) a.setAttribute("aria-current", valeur);
+    });
+    marquer("index.php", dedans ? "" : "page");
+    marquer("index.php#contact", dedans ? "location" : "");
+  }
+  addEventListener("scroll", marquerContact, { passive: true });
+  addEventListener("DOMContentLoaded", marquerContact);
+
+  const annoncer = () => {
+    marquerContact();
+    document.dispatchEvent(new CustomEvent("contenu:change"));
+  };
+
+  // Défilement doux terminé : la position n'a pas bougé depuis 150 ms
+  function finDefilement(suite) {
+    let y = scrollY, stable = performance.now();
+    const debut = stable;
+    requestAnimationFrame(function verifier(t) {
+      if (scrollY !== y) { y = scrollY; stable = t; }
+      if (t - stable > 150 || t - debut > 4000) suite();
+      else requestAnimationFrame(verifier);
+    });
+  }
 
   async function afficher(url, y) {
     const moi = ++numero;
     const voulue = cle(url);
     if (voulue === courante) {
       defiler(url, y, true);
-      setTimeout(() => { if (moi === numero) annoncer(); }, 450);
+      finDefilement(() => { if (moi === numero) annoncer(); });
       return;
     }
 
